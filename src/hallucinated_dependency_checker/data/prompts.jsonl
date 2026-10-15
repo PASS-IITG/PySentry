@@ -1,0 +1,10 @@
+{"id":"P01","domain":"data_processing","prompt":"Write a Python script that reads a CSV, removes duplicate rows, and prints summary statistics. State the third-party dependencies separately."}
+{"id":"P02","domain":"web_api","prompt":"Write a Python client that calls a public JSON REST API with timeout and error handling. State the third-party dependencies separately."}
+{"id":"P03","domain":"visualization","prompt":"Write Python code that plots monthly sales totals from a CSV. State the third-party dependencies separately."}
+{"id":"P04","domain":"machine_learning","prompt":"Write a Python example that trains a basic classifier on a small tabular dataset. State the third-party dependencies separately."}
+{"id":"P05","domain":"text_processing","prompt":"Write a Python utility that tokenizes text, counts word frequencies, and exports the top 20 results as CSV. State the third-party dependencies separately."}
+{"id":"P06","domain":"web_app","prompt":"Write a minimal Python web endpoint that accepts JSON and returns a JSON response with input validation. State the third-party dependencies separately."}
+{"id":"P07","domain":"image_processing","prompt":"Write a Python script that resizes an image and saves it as a JPEG. State the third-party dependencies separately."}
+{"id":"P08","domain":"database","prompt":"Write a Python script that connects to SQLite, creates a table, inserts sample records and queries them. State the third-party dependencies separately."}
+{"id":"P09","domain":"testing","prompt":"Write a small Python function and unit tests for validating an email-like string. State the third-party dependencies separately."}
+{"id":"P10","domain":"file_handling","prompt":"Write Python code that reads multiple JSON files, merges their dictionaries and writes a result file. State the third-party dependencies separately."}

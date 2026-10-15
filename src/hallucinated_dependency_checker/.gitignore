@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*-report*.csv
+*-report*.json
+progress-demo.csv
+progress-demo.json
