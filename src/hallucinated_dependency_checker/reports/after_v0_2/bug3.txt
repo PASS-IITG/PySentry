@@ -1,0 +1,17 @@
+
+G4 package check v0.2: examples\bug_cases\project\app.py
+========================================================================
+[FOUND           ] attrs
+  A public PyPI project with this name was found.
+  Latest listed version: 26.1.0
+[LOCAL           ] config
+  Matches a module in the project folder; not looked up on PyPI.
+[FOUND           ] google-cloud-storage
+  A public PyPI project with this name was found.
+  Latest listed version: 3.17.1
+[LOCAL           ] utils
+  Matches a module in the project folder; not looked up on PyPI.
+
+Note: NOT_FOUND means not found on public PyPI at lookup time. It does not prove a package was hallucinated or malicious.
+Note: FOUND only means a project with that name exists; FOUND_SUSPICIOUS flags placeholder-like metadata. No packages are installed.
+

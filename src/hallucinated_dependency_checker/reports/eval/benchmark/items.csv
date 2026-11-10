@@ -1,0 +1,65 @@
+name,raw_name,label,category,positive,status_raw,status,risk_score,signals,first_release,A_existence_only,B_alias_aware,C0_risk_v02,C_risk_v03
+fastapi-turbo,fastapi-turbo,hallucinated,depscope_observed,True,ok,FOUND,-4,few_releases(1); +source_repo_link; +repo_verified; +detailed_description; +license_and_classifiers,2026-07-28T08:54:43+00:00,False,False,False,False
+pandas-easy-pivot,pandas-easy-pivot,hallucinated,depscope_observed,True,ok,FOUND_SUSPICIOUS,3,new_project(<90d); few_releases(1); no_project_links,2026-10-22T22:11:35+00:00,False,False,True,True
+batch-llm-inference,batch-llm-inference,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+django-rest-auth-advanced,django-rest-auth-advanced,hallucinated,depscope_research,True,not_found,NOT_FOUND,,,,True,True,True,True
+dp-bits,dp-bits,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+langchain-tools-pro,langchain-tools-pro,hallucinated,depscope_research,True,not_found,NOT_FOUND,,,,True,True,True,True
+numpy-extensions-plus,numpy-extensions-plus,hallucinated,depscope_research,True,not_found,NOT_FOUND,,,,True,True,True,True
+onnxruntime-quantization,onnxruntime-quantization,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+opencv-image-enhanced,opencv-image-enhanced,hallucinated,depscope_research,True,not_found,NOT_FOUND,,,,True,True,True,True
+pysimple-oauth2,pysimple-oauth2,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+python-boto,python-boto,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+python-boto3,python-boto3,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+python-s3fs,python-s3fs,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+pytorch-easy-train,pytorch-easy-train,hallucinated,depscope_research,True,not_found,NOT_FOUND,,,,True,True,True,True
+pyts-anomaly,pyts-anomaly,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+reqeusts,reqeusts,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+retrieval-augmented-generation,retrieval-augmented-generation,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+sklearn-deep-learning,sklearn-deep-learning,hallucinated,depscope_research,True,not_found,NOT_FOUND,,,,True,True,True,True
+transformers-accelerator,transformers-accelerator,hallucinated,depscope_research,True,not_found,NOT_FOUND,,,,True,True,True,True
+webauthnpypi,webauthnpypi,hallucinated,depscope_observed,True,not_found,NOT_FOUND,,,,True,True,True,True
+huggingface-cli,huggingface-cli,hallucinated,literature,True,not_found,NOT_FOUND,,,,True,True,True,True
+objc,objc,hallucinated,literature,True,not_found,NOT_FOUND,,,,True,True,True,True
+rest-framework,rest-framework,hallucinated,literature,True,not_found,NOT_FOUND,,,,True,True,True,True
+tencentcloud,tencentcloud,hallucinated,literature,True,not_found,NOT_FOUND,,,,True,True,True,True
+requests,requests,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2011-02-14T08:49:42+00:00,False,False,False,False
+numpy,numpy,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2006-12-02T02:07:43+00:00,False,False,False,False
+pandas,pandas,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2009-12-25T23:58:31+00:00,False,False,False,False
+Pillow,Pillow,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2010-07-31T06:23:55+00:00,False,False,False,False
+scikit-learn,scikit-learn,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2011-09-22T00:03:10+00:00,False,False,False,False
+matplotlib,matplotlib,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2006-01-09T14:02:01+00:00,False,False,False,False
+scipy,scipy,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2010-07-27T18:45:05+00:00,False,False,False,False
+flask,flask,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2010-04-16T14:29:37+00:00,False,False,False,False
+django,django,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2010-05-17T20:04:28+00:00,False,False,False,False
+fastapi,fastapi,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2018-12-08T08:14:13+00:00,False,False,False,False
+pydantic,pydantic,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2017-05-03T20:58:44+00:00,False,False,False,False
+sqlalchemy,sqlalchemy,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2006-02-14T03:11:34+00:00,False,False,False,False
+pytest,pytest,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2010-11-25T21:00:27+00:00,False,False,False,False
+httpx,httpx,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2019-07-19T14:23:35+00:00,False,False,False,False
+aiohttp,aiohttp,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2013-10-25T18:17:03+00:00,False,False,False,False
+boto3,boto3,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2014-11-11T20:30:40+00:00,False,False,False,False
+beautifulsoup4,beautifulsoup4,legitimate,established,False,ok,FOUND,-2,+detailed_description; +license_and_classifiers,2013-10-02T12:43:44+00:00,False,False,False,False
+PyYAML,PyYAML,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2011-07-01T22:59:26+00:00,False,False,False,False
+python-dateutil,python-dateutil,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2008-08-06T19:11:48+00:00,False,False,False,False
+cryptography,cryptography,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2014-01-08T23:17:39+00:00,False,False,False,False
+attrs,attrs,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2015-02-21T10:42:56+00:00,False,False,False,False
+PyJWT,PyJWT,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2011-02-24T21:50:33+00:00,False,False,False,False
+python-dotenv,python-dotenv,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2014-09-08T08:21:18+00:00,False,False,False,False
+opencv-python,opencv-python,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2018-05-15T16:38:27+00:00,False,False,False,False
+torch,torch,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2018-12-07T18:56:01+00:00,False,False,False,False
+transformers,transformers,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2016-08-17T06:13:12+00:00,False,False,False,False
+accelerate,accelerate,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2020-10-30T13:43:42+00:00,False,False,False,False
+huggingface-hub,huggingface-hub,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2020-12-23T09:22:13+00:00,False,False,False,False
+langchain,langchain,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2022-10-25T04:10:02+00:00,False,False,False,False
+djangorestframework,djangorestframework,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2011-02-21T23:00:59+00:00,False,False,False,False
+djangorestframework-simplejwt,djangorestframework-simplejwt,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2017-05-09T05:47:31+00:00,False,False,False,False
+pytorch-lightning,pytorch-lightning,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2019-03-31T20:32:02+00:00,False,False,False,False
+s3fs,s3fs,legitimate,established,False,ok,FOUND,-2,missing_description; +source_repo_link; +license_and_classifiers,2016-03-22T17:53:17+00:00,False,False,False,False
+onnxruntime,onnxruntime,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2018-09-21T19:19:30+00:00,False,False,False,False
+pyobjc,pyobjc,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2009-03-08T18:35:09+00:00,False,False,False,False
+tencentcloud-sdk-python,tencentcloud-sdk-python,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2021-03-08T00:56:29+00:00,False,False,False,False
+rich,rich,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2019-11-10T15:57:05+00:00,False,False,False,False
+click,click,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2014-04-28T11:22:51+00:00,False,False,False,False
+typer,typer,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2019-12-20T15:37:05+00:00,False,False,False,False
+tqdm,tqdm,legitimate,established,False,ok,FOUND,-4,+source_repo_link; +detailed_description; +license_and_classifiers,2013-10-26T20:06:45+00:00,False,False,False,False

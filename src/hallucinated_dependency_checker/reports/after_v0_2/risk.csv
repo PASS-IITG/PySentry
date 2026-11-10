@@ -1,0 +1,5 @@
+requested_name,import_name,normalized_name,status,summary,project_summary,version,first_release_utc,release_count,risk_signals,checked_at_utc,suggestions
+C,,c,FOUND,A public PyPI project with this name was found.,Android battery history analyZer,0.1.0,2018-06-21T06:20:49+00:00,7,,2026-11-10T06:25:10+00:00,
+https,,https,FOUND_SUSPICIOUS,"Listed on PyPI, but 6 risk signals suggest a placeholder or squatted project; review before installing.",,0.0,,0,no_uploaded_files; few_releases(0); placeholder_version(0.0); empty_summary; missing_description; no_project_links,2026-11-10T06:25:10+00:00,
+Pillow,,pillow,FOUND,A public PyPI project with this name was found.,Python Imaging Library (fork),13.0.0,2010-07-31T06:23:55+00:00,108,,2026-11-10T06:25:10+00:00,
+requests,,requests,FOUND,A public PyPI project with this name was found.,Python HTTP for Humans.,2.34.2,2011-02-14T08:49:42+00:00,160,,2026-11-10T06:25:12+00:00,

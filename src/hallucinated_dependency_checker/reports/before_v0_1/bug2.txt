@@ -1,0 +1,22 @@
+
+G4 package check: examples\bug_cases\bug2_direct_refs_requirements.txt
+========================================================================
+[FOUND       ] C
+  A public PyPI project with this name was found.
+  Latest listed version: 0.1.0
+[FOUND       ] foo
+  A public PyPI project with this name was found.
+  Latest listed version: .1
+[NOT_FOUND   ] git
+  PyPI returned HTTP 404 at lookup time; this is a candidate for review, not proof of hallucination or malice.
+  Similar names to review (not proof): scikit-learn, scipy, httpx
+[FOUND       ] https
+  A public PyPI project with this name was found.
+  Latest listed version: 0.0
+[FOUND       ] requests
+  A public PyPI project with this name was found.
+  Latest listed version: 2.34.2
+
+Note: NOT_FOUND means not found on public PyPI at lookup time. It does not prove a package was hallucinated or malicious.
+Note: import-name/distribution-name mapping is incomplete in this prototype. No packages are installed.
+

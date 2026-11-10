@@ -1,0 +1,88 @@
+[
+  {
+    "requested_name": "C",
+    "normalized_name": "c",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Android battery history analyZer",
+    "version": "0.1.0",
+    "checked_at_utc": "2026-11-10T07:17:28+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "trust_signals": [
+      "source_repo_link",
+      "detailed_description"
+    ],
+    "risk_score": -3,
+    "first_release_utc": "2018-06-21T06:20:49+00:00",
+    "release_count": 7,
+    "repo_url": "https://github.com/1337/c",
+    "import_name": ""
+  },
+  {
+    "requested_name": "https",
+    "normalized_name": "https",
+    "status": "FOUND_SUSPICIOUS",
+    "summary": "Listed on PyPI, but metadata looks like a placeholder or squatted project (risk score 9); review before installing.",
+    "project_summary": "",
+    "version": "0.0",
+    "checked_at_utc": "2026-11-10T07:17:28+00:00",
+    "suggestions": [],
+    "risk_signals": [
+      "no_uploaded_files",
+      "few_releases(0)",
+      "placeholder_version(0.0)",
+      "empty_summary",
+      "missing_description",
+      "no_project_links"
+    ],
+    "trust_signals": [],
+    "risk_score": 9,
+    "first_release_utc": "",
+    "release_count": 0,
+    "repo_url": "",
+    "import_name": ""
+  },
+  {
+    "requested_name": "Pillow",
+    "normalized_name": "pillow",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python Imaging Library (fork)",
+    "version": "13.0.0",
+    "checked_at_utc": "2026-11-10T07:17:29+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "trust_signals": [
+      "source_repo_link",
+      "detailed_description",
+      "license_and_classifiers"
+    ],
+    "risk_score": -4,
+    "first_release_utc": "2010-07-31T06:23:55+00:00",
+    "release_count": 108,
+    "repo_url": "https://github.com/python-pillow/Pillow",
+    "import_name": ""
+  },
+  {
+    "requested_name": "requests",
+    "normalized_name": "requests",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python HTTP for Humans.",
+    "version": "2.34.2",
+    "checked_at_utc": "2026-11-10T07:17:30+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "trust_signals": [
+      "source_repo_link",
+      "detailed_description",
+      "license_and_classifiers"
+    ],
+    "risk_score": -4,
+    "first_release_utc": "2011-02-14T08:49:42+00:00",
+    "release_count": 160,
+    "repo_url": "https://github.com/psf/requests",
+    "import_name": ""
+  }
+]

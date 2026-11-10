@@ -1,0 +1,15 @@
+
+G4 package check v0.2: examples\sample.py
+========================================================================
+[NOT_FOUND       ] fictional_g4_demo_package_92741
+  PyPI returned HTTP 404 at lookup time; this is a candidate for review, not proof of hallucination or malice.
+[FOUND           ] Pillow
+  A public PyPI project with this name was found.
+  Latest listed version: 13.0.0
+[FOUND           ] requests
+  A public PyPI project with this name was found.
+  Latest listed version: 2.34.2
+
+Note: NOT_FOUND means not found on public PyPI at lookup time. It does not prove a package was hallucinated or malicious.
+Note: FOUND only means a project with that name exists; FOUND_SUSPICIOUS flags placeholder-like metadata. No packages are installed.
+

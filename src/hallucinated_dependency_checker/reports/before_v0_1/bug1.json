@@ -1,0 +1,16 @@
+[
+  {
+    "requested_name": "fictional-g4-demo-package-92741",
+    "normalized_name": "fictional-g4-demo-package-92741",
+    "status": "NOT_FOUND",
+    "summary": "PyPI returned HTTP 404 at lookup time; this is a candidate for review, not proof of hallucination or malice.",
+    "project_summary": "",
+    "version": "",
+    "checked_at_utc": "2026-11-10T06:25:00+00:00",
+    "suggestions": [
+      "cryptography",
+      "sqlalchemy",
+      "opencv-python"
+    ]
+  }
+]

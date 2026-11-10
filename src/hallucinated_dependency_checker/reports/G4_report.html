@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>G4 Dependency Checker Report</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d5dae0; --accent:#1f4e8c; --bad:#a3261b; --good:#1d6b34; --warn:#8a5a00; --code:#f4f6f8; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); font-size: 10.3pt; line-height: 1.45; margin: 0; background:#fff; }
+  h1 { font-size: 19pt; margin: 0 0 4px; color: var(--accent); line-height:1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 3px; margin: 20px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 11.3pt; margin: 14px 0 6px; page-break-after: avoid; }
+  p { margin: 5px 0 7px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: var(--code); padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: var(--code); border: 1px solid var(--line); border-radius: 4px; padding: 7px 9px; margin: 5px 0 9px; white-space: pre-wrap; word-break: break-word; page-break-inside: avoid; line-height:1.35; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.2pt; page-break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #eaf0f7; }
+  .titleblock { border-bottom: 3px solid var(--accent); padding-bottom: 10px; margin-bottom: 12px; }
+  .subtitle { font-size: 12pt; color: var(--muted); margin: 0 0 8px; }
+  .meta td { border: none; padding: 1px 10px 1px 0; font-size: 9.6pt; }
+  .meta td:first-child { color: var(--muted); width: 110px; }
+  .callout { border-left: 4px solid var(--accent); background: #f2f6fb; padding: 7px 11px; margin: 8px 0 10px; page-break-inside: avoid; }
+  .bug { border: 1px solid var(--line); border-radius: 5px; padding: 4px 12px 8px; margin: 10px 0 14px; }
+  .bug h3 { margin-top: 8px; }
+  .bugmeta td { font-size: 9pt; }
+  .bugmeta td:nth-child(odd) { background:#f6f8fa; font-weight:600; width: 16%; }
+  .bad { color: var(--bad); font-weight: 600; }
+  .good { color: var(--good); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .twocol pre { margin: 2px 0; }
+  .label { font-size: 8.6pt; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .pb { page-break-before: always; }
+  .small { font-size: 8.8pt; color: var(--muted); }
+  .refs li { font-size: 9pt; margin-bottom: 3px; word-break: break-word; }
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <h1>Hallucinated Dependency Checker</h1>
+  <p class="subtitle">Bug Report and v0.2 Improvements: a defence against LLM package hallucination ("slopsquatting")</p>
+  <table class="meta">
+    <tr><td>Course</td><td>CS-5187 Term Project</td></tr>
+    <tr><td>Group</td><td>G4 &nbsp;&middot;&nbsp; [Team member names / roll numbers]</td></tr>
+    <tr><td>Date</td><td>10 November 2026</td></tr>
+    <tr><td>Artifact</td><td><code>src/hallucinated_dependency_checker/</code>: <code>detector.py</code> v0.2 (baseline v0.1 retained)</td></tr>
+  </table>
+</div>
+
+<h2>1. Summary</h2>
+<p>Our prototype checks the Python packages named in LLM-generated code against the public PyPI registry before a developer installs them. This report:</p>
+<ol>
+  <li>explains why the tool is still needed even though PyPI has its own malware defences;</li>
+  <li>reports <b>three bugs</b> we found in prototype v0.1, each reproduced against the live PyPI registry;</li>
+  <li>describes the fixes and the improvements made in v0.2;</li>
+  <li>gives the verification evidence.</li>
+</ol>
+<p>The most important finding: <b>all three bugs make the tool vouch for the wrong package or silently skip one.</b> For a security tool this is the most dangerous kind of failure. v0.2 fixes all three. Its main new feature, <i>metadata risk signals</i>, flags packages that exist on PyPI but look like squatted placeholders. A check that only asks "does this package exist?" cannot catch them.</p>
+
+<table>
+  <tr><th>Result</th><th>Evidence</th></tr>
+  <tr><td>3 bugs found, reproduced and fixed</td><td>Live PyPI before/after runs (Section 4) and 7 regression tests</td></tr>
+  <tr><td>Regression tests detect the bugs</td><td>All 7 bug tests <span class="bad">fail on v0.1</span> and <span class="good">pass on v0.2</span></td></tr>
+  <tr><td>Full test suite</td><td><span class="good">19 / 19 pass</span> (offline, mocked PyPI); the original 6 tests still pass, one adjusted (Section 6)</td></tr>
+  <tr><td>New detection capability</td><td>Live: PyPI project <code>https</code> (no files, version 0.0) is reported <span class="bad">FOUND</span> by v0.1 and <span class="warn">FOUND_SUSPICIOUS</span> by v0.2</td></tr>
+</table>
+
+<h2>2. Background: does PyPI's own filtering make this tool unnecessary?</h2>
+<p><b>The threat.</b> LLMs sometimes generate imports for packages that do not exist. A USENIX Security 2025 study of 16 code models reported that about 20% of the packages they recommended did not exist. Many of these invented names repeated consistently across runs, which makes them predictable. An attacker can register such a name on PyPI and wait for developers to <code>pip install</code> it. This attack is called <i>slopsquatting</i>. As a harmless proof of concept, a security researcher registered the hallucinated name <code>huggingface-cli</code> as an empty placeholder; it received over 30,000 downloads in three months.</p>
+
+<p><b>What PyPI does.</b></p>
+<table>
+  <tr><th style="width:28%">PyPI mechanism</th><th>What it does</th><th style="width:30%">Limitation for hallucinated names</th></tr>
+  <tr><td>Malware reporting and <b>project quarantine</b> (2024)</td><td>Admins can hide a reported project from installs while it is reviewed. About 140 projects were quarantined in the first months, and nearly all were then removed.</td><td><b>Reactive:</b> acts only after a malicious upload is reported.</td></tr>
+  <tr><td>Prohibited / reserved names</td><td>Admins reserve names after incidents; a list of forbidden names is kept in PyPI's source code.</td><td>Covers known names only. Newly hallucinated names are not on it.</td></tr>
+  <tr><td>Emergency registration freezes</td><td>New users and new projects were suspended for about 10 hours during a malware campaign (March 2024).</td><td>Temporary; only used during active campaigns.</td></tr>
+  <tr><td>Typo-squatting attention</td><td>Focuses on near-misses of popular package names.</td><td>Only about 13% of hallucinations are simple off-by-one typos (USENIX 2025).</td></tr>
+</table>
+<div class="callout"><b>Conclusion.</b> PyPI does not screen packages before they are published. Any free name can be registered and uploaded immediately. Its defences are <i>reactive</i>; our tool is <i>proactive</i> and runs on the developer's side before installation. However, an <b>existence-only</b> check fails exactly when the attack has succeeded: once the hallucinated name is registered, it is reported as "found". This observation drove the main v0.2 improvement (Section 5).</div>
+
+<h2>3. Prototype v0.1 (baseline)</h2>
+<p><code>detector.py</code> is dependency-free Python. It never installs or executes a package. It works in three steps:</p>
+<ol>
+  <li><b>Extract names.</b> Reads imports from a <code>.py</code> file using <code>ast</code>, ignoring standard-library modules and relative imports, or parses a <code>requirements.txt</code> file.</li>
+  <li><b>Map names.</b> Converts some import names to distribution names through a 7-entry alias table (e.g. <code>PIL</code> &rarr; <code>Pillow</code>).</li>
+  <li><b>Query PyPI.</b> Calls the JSON API and labels each name <code>FOUND</code>, <code>NOT_FOUND</code> (HTTP 404) or <code>LOOKUP_ERROR</code> (network or throttling errors, deliberately never treated as "missing").</li>
+</ol>
+<p>Results are exported as JSON or CSV. v0.1 had 6 unit tests, all using mocked PyPI responses.</p>
+
+<h2 class="pb">4. Bug reports</h2>
+<p class="small">All "actual" outputs below are real console output from <code>baseline_v0_1/detector_v0_1.py</code> run against live PyPI on 10 Nov 2026. Input files are in <code>examples/bug_cases/</code>; full outputs are in <code>reports/before_v0_1/</code> and <code>reports/after_v0_2/</code>.</p>
+
+<div class="bug">
+<h3>BUG-1: A UTF-8 byte-order mark (BOM) silently drops the first dependency</h3>
+<table class="bugmeta">
+  <tr><td>Severity</td><td><span class="bad">High</span>: silent false negative</td><td>Component</td><td><code>analyze_file</code>, <code>extract_requirements_candidates</code>, <code>extract_import_candidates</code></td></tr>
+  <tr><td>Platform</td><td>Any; most common on Windows</td><td>Status</td><td><span class="good">Fixed in v0.2</span></td></tr>
+</table>
+<p><b>Description.</b> Some Windows tools, such as Notepad's "UTF-8 with BOM" option and PowerShell <code>Out-File</code>, save files with the invisible character <code>U+FEFF</code> at the start. v0.1 read files as plain <code>utf-8</code>, so the BOM stayed attached to the first line:</p>
+<ul>
+  <li>In a requirements file, the first line became <code>\ufeffrequests&gt;=2.0</code>. It no longer matched the package-name pattern and was <b>skipped without any warning</b>.</li>
+  <li>In a Python file, <code>ast.parse</code> failed with <code>invalid non-printable character U+FEFF</code>.</li>
+</ul>
+<p><b>Steps to reproduce.</b> Create a requirements file whose first bytes are <code>EF BB BF</code>, followed by the lines <code>requests&gt;=2.0</code> and <code>fictional-g4-demo-package-92741</code>. Run <code>python detector.py --requirements examples/bug_cases/bug1_bom_requirements.txt</code>.</p>
+<div class="twocol">
+<div><div class="label">Actual (v0.1): requests is missing</div>
+<pre>[NOT_FOUND   ] fictional-g4-demo-package-92741
+  Similar names to review (not proof):
+  cryptography, sqlalchemy, opencv-python</pre></div>
+<div><div class="label">Expected / v0.2</div>
+<pre>[NOT_FOUND       ] fictional-g4-demo-package-92741
+[FOUND           ] requests
+  Latest listed version: 2.34.2</pre></div>
+</div>
+<p><b>Impact.</b> If the hallucinated package is on line 1, it is never checked and the report looks clean. The user gets no warning that a line was ignored.</p>
+<p><b>Root cause.</b> <code>path.read_text(encoding="utf-8")</code> does not remove the BOM, and the parsers did not account for it.</p>
+<p><b>Fix.</b> Files are now read with <code>encoding="utf-8-sig"</code>. Both parsers also strip a leading BOM through <code>_strip_bom()</code>, so the library functions are safe on strings too.</p>
+<p><b>Regression tests.</b> <code>Bug1ByteOrderMarkTests</code> (3 tests: requirements string, Python source, file on disk).</p>
+</div>
+
+<div class="bug">
+<h3>BUG-2: URL, VCS and file-path requirement lines become bogus package names</h3>
+<table class="bugmeta">
+  <tr><td>Severity</td><td><span class="bad">High</span>: false "FOUND" on unrelated or squatted projects</td><td>Component</td><td><code>extract_requirements_candidates</code></td></tr>
+  <tr><td>Contradicts</td><td>README: "direct-URL references are skipped"</td><td>Status</td><td><span class="good">Fixed in v0.2</span></td></tr>
+</table>
+<p><b>Description.</b> pip accepts requirement lines that are not PyPI names: bare URLs, VCS links (<code>git+https://...</code>), local paths and archives, and <code>name @ url</code> direct references. v0.1 skipped only <code>name @ url</code> written with spaces around the <code>@</code>, and lines starting with <code>-</code>, <code>.</code> or <code>/</code>. Every other form went through a regex that captured the leading letters as a "package name".</p>
+<p><b>Steps to reproduce.</b> Run <code>python detector.py --requirements examples/bug_cases/bug2_direct_refs_requirements.txt</code> on this file:</p>
+<pre>https://example.com/pkgs/foo-1.0-py3-none-any.whl
+git+https://github.com/org/repo.git
+C:\wheels\bar-1.0.whl
+foo@https://example.com/foo.whl
+requests&gt;=2.0</pre>
+<div class="twocol">
+<div><div class="label">Actual (v0.1)</div>
+<pre>[FOUND       ] C          version 0.1.0
+[FOUND       ] foo        version .1
+[NOT_FOUND   ] git
+[FOUND       ] https      version 0.0
+[FOUND       ] requests   version 2.34.2</pre></div>
+<div><div class="label">Expected / v0.2</div>
+<pre>[FOUND           ] requests
+  Latest listed version: 2.34.2</pre></div>
+</div>
+<p><b>Impact.</b></p>
+<ul>
+  <li>The tool reported <b>four non-existent dependencies</b>. Three were confirmed as <code>FOUND</code> on unrelated public projects:
+    <ul>
+      <li><code>C</code> is an "Android battery history analyZer".</li>
+      <li><code>https</code> is a squatted project with no files.</li>
+      <li><code>foo</code> has version ".1".</li>
+    </ul>
+  </li>
+  <li>The <code>foo@https://...</code> case checks a <i>privately hosted</i> package against <i>public</i> PyPI. That is the confusion that <b>dependency-confusion</b> attacks exploit.</li>
+  <li>The report also contained a false <code>NOT_FOUND</code> for <code>git</code>.</li>
+</ul>
+<p><b>Root cause.</b> An incomplete skip rule (<code>re.search(r"\s@\s", line)</code>) combined with a name regex that accepts any leading letters.</p>
+<p><b>Fix.</b> A new function, <code>_is_direct_reference()</code>, skips a line if its requirement part (before any <code>;</code> marker) has any of these features:</p>
+<ul>
+  <li>contains <code>://</code>;</li>
+  <li>starts with <code>git+</code>, <code>hg+</code>, <code>svn+</code> or <code>bzr+</code>;</li>
+  <li>starts with a Windows drive (<code>C:\</code>);</li>
+  <li>contains <code>@</code> (with or without spaces);</li>
+  <li>contains a path separator;</li>
+  <li>ends with an archive suffix (<code>.whl</code>, <code>.tar.gz</code>, <code>.zip</code>, ...).</li>
+</ul>
+<p>Inline comments are now removed on any whitespace before <code>#</code>, not just a single space.</p>
+<p><b>Regression test.</b> <code>Bug2DirectReferenceTests</code>: 7 direct-reference forms are skipped, and a real requirement with an environment marker and a comment is kept.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-3: Local modules and namespace imports are confirmed as unrelated PyPI packages</h3>
+<table class="bugmeta">
+  <tr><td>Severity</td><td><span class="bad">Critical</span>: false sense of safety</td><td>Component</td><td><code>extract_import_candidates</code>, <code>analyze_file</code></td></tr>
+  <tr><td>Type</td><td>False negative / wrong-package confirmation</td><td>Status</td><td><span class="good">Fixed in v0.2</span></td></tr>
+</table>
+<p><b>Description.</b> v0.1 took the top-level import name and looked it up on PyPI unless the name was one of 7 known aliases. This is wrong in three common situations:</p>
+<ol>
+  <li><b>Local modules.</b> <code>import utils</code> and <code>import config</code> refer to files in the developer's own project, yet PyPI has unrelated projects called <code>utils</code> and <code>config</code>.</li>
+  <li><b>Namespace packages.</b> <code>from google.cloud import storage</code> needs the <code>google-cloud-storage</code> distribution, but v0.1 looked up <code>google</code>, an unrelated "Google search engine bindings" project.</li>
+  <li><b>Import name differs from distribution name.</b> <code>import attr</code> is provided by <code>attrs</code>; the PyPI project <code>attr</code> is a different package.</li>
+</ol>
+<p><b>Steps to reproduce.</b> Run <code>python detector.py examples/bug_cases/project/app.py</code>. The folder also contains <code>utils.py</code> and <code>config/__init__.py</code>.</p>
+<pre>import utils                      # local file utils.py
+import config                     # local package config/
+from google.cloud import storage  # needs google-cloud-storage
+import attr                       # provided by 'attrs'</pre>
+<div class="twocol">
+<div><div class="label">Actual (v0.1): all four wrong</div>
+<pre>[FOUND       ] attr     0.3.2  (unrelated)
+[FOUND       ] config   0.5.1  (unrelated)
+[FOUND       ] google   3.0.0  (unrelated)
+[FOUND       ] utils    1.0.2  (unrelated)</pre></div>
+<div><div class="label">Expected / v0.2</div>
+<pre>[FOUND           ] attrs                 26.1.0
+[LOCAL           ] config
+[FOUND           ] google-cloud-storage  3.17.1
+[LOCAL           ] utils</pre></div>
+</div>
+<p><b>Impact.</b> The tool tells the developer that a package is fine when it is not the package the code needs. A developer who followed the report and ran <code>pip install utils</code> or <code>pip install google</code> would install a stranger's code. This is the same trust failure that slopsquatting exploits, so it is the most serious of the three bugs.</p>
+<p><b>Root cause.</b> No awareness of the project folder, no namespace handling, and only the first part of a dotted import path was used.</p>
+<p><b>Fix.</b></p>
+<ul>
+  <li><b>Local modules.</b> <code>is_local_module()</code> looks for <code>&lt;name&gt;.py</code> or a <code>&lt;name&gt;/</code> folder in the project root (the input file's folder by default, or <code>--project-root</code>). Matches are labelled <code>LOCAL</code> and are never sent to PyPI.</li>
+  <li><b>Namespace imports.</b> <code>resolve_distribution()</code> uses the full dotted path with a namespace table plus the rule <code>google.cloud.X</code> &rarr; <code>google-cloud-X</code>. For <code>from</code> imports, the imported name is appended to the module path. A namespace root with no known mapping is labelled <code>NEEDS_REVIEW</code> and not looked up.</li>
+  <li><b>Aliases.</b> The alias table was expanded from 7 to 26 entries (e.g. <code>attr</code>&rarr;<code>attrs</code>, <code>jwt</code>&rarr;<code>PyJWT</code>, <code>dotenv</code>&rarr;<code>python-dotenv</code>, <code>fitz</code>&rarr;<code>PyMuPDF</code>).</li>
+</ul>
+<p><b>Regression tests.</b> <code>Bug3LocalAndNamespaceTests</code> (3 tests). One of them verifies that PyPI is <i>never queried</i> for local or ambiguous namespace names.</p>
+</div>
+
+<h3>Minor defect (fixed)</h3>
+<p><code>beautifulsoup4</code> appeared twice in the suggestion catalogue, so <code>suggestions_for("beautifulsoup")</code> returned <code>['beautifulsoup4', 'beautifulsoup4', 'requests']</code>. Suggestions also had no similarity threshold, so the fictional demo package got the meaningless suggestions "cryptography, sqlalchemy, opencv-python".</p>
+
+<h2 class="pb">5. Improvements in v0.2</h2>
+<h3>5.1 Metadata risk signals: <code>FOUND_SUSPICIOUS</code> (main improvement)</h3>
+<p>Section 2 showed that once an attacker registers a hallucinated name, "exists on PyPI" is no longer a safe answer. v0.2 therefore scores every project it finds, using metadata already returned by the PyPI JSON API. No extra requests are needed.</p>
+<table>
+  <tr><th>Signal</th><th>Rule</th><th>Why it matters</th></tr>
+  <tr><td><code>new_project</code></td><td>First upload &lt; 90 days ago</td><td>Squats of hallucinated names are recent registrations</td></tr>
+  <tr><td><code>few_releases</code></td><td>&le; 2 releases with files</td><td>Placeholders rarely have a release history</td></tr>
+  <tr><td><code>no_uploaded_files</code></td><td>No distribution files at all</td><td>A name reserved without any real code</td></tr>
+  <tr><td><code>placeholder_version</code></td><td><code>0</code>, <code>0.0</code>, <code>0.0.0</code>, <code>0.0.1</code></td><td>Typical of name-reservation uploads</td></tr>
+  <tr><td><code>empty_summary</code> / <code>missing_description</code></td><td>Blank summary; description &lt; 50 characters</td><td>Real libraries document themselves</td></tr>
+  <tr><td><code>no_project_links</code></td><td>No homepage or project URLs</td><td>No source repository to inspect</td></tr>
+</table>
+<p>Two or more signals give <code>FOUND_SUSPICIOUS</code>. A single signal is still shown but does not change the status, which limits false alarms on genuine young projects. The live result:</p>
+<table>
+  <tr><th>Package</th><th>v0.1</th><th>v0.2</th><th>Signals / metadata</th></tr>
+  <tr><td><code>requests</code></td><td>FOUND</td><td class="good">FOUND</td><td>0 signals; first release 2011, 160 releases</td></tr>
+  <tr><td><code>Pillow</code></td><td>FOUND</td><td class="good">FOUND</td><td>0 signals; first release 2010, 108 releases</td></tr>
+  <tr><td><code>C</code></td><td>FOUND</td><td class="good">FOUND</td><td>0 signals; first release 2018, 7 releases (a real but unrelated project)</td></tr>
+  <tr><td><code>https</code></td><td class="bad">FOUND</td><td class="warn">FOUND_SUSPICIOUS</td><td>6 signals: no_uploaded_files, few_releases(0), placeholder_version(0.0), empty_summary, missing_description, no_project_links</td></tr>
+</table>
+
+<h3>5.2 Other improvements</h3>
+<table>
+  <tr><th style="width:30%">Improvement</th><th>Detail</th></tr>
+  <tr><td>New statuses <code>LOCAL</code> and <code>NEEDS_REVIEW</code></td><td>Separate "your own code" and "ambiguous" from real PyPI results (BUG-3).</td></tr>
+  <tr><td>Retry with backoff</td><td>One retry for timeouts, HTTP 429 and 5xx errors. Other 4xx errors are not retried. This targets the Pillow timeouts seen in two of the original v0.1 demo runs (<code>sample-report.json</code>, <code>sample-report-3.json</code>). The timeout was raised from 5 s to 8 s.</td></tr>
+  <tr><td>More robust error handling</td><td><code>UnicodeDecodeError</code> in a PyPI response previously escaped the error handler and could crash the run. It now becomes <code>LOOKUP_ERROR</code>.</td></tr>
+  <tr><td>Better suggestions</td><td>The catalogue was deduplicated and expanded to 30 names. Only names with similarity &ge; 0.6 are suggested, so <code>reqeusts</code> &rarr; <code>requests</code>, and no suggestion is made for unrelated names.</td></tr>
+  <tr><td><code>--fail-on-risk</code></td><td>Exit code 1 if any result is <code>NOT_FOUND</code>, <code>FOUND_SUSPICIOUS</code> or <code>NEEDS_REVIEW</code>, so the checker can block a CI pipeline before <code>pip install</code> runs.</td></tr>
+  <tr><td>Richer reports</td><td>JSON and CSV now include the import name, first release date, release count and risk signals.</td></tr>
+</table>
+
+<h2>6. Verification</h2>
+<table>
+  <tr><th>Check</th><th>Result</th></tr>
+  <tr><td>Full suite on v0.2: <code>python -m unittest discover -s tests -v</code></td><td class="good">Ran 19 tests: OK (offline, about 0.03 s)</td></tr>
+  <tr><td>The 7 bug regression tests run against <code>baseline_v0_1/detector_v0_1.py</code></td><td class="bad">7 / 7 fail (4 failures, 3 errors), confirming the tests detect the bugs</td></tr>
+  <tr><td>Original v0.1 tests</td><td>All still pass. One was adjusted: the 404 test now uses the typo <code>reqeusts</code>, because v0.2 deliberately no longer suggests names below the similarity threshold.</td></tr>
+  <tr><td>Live PyPI before/after runs (5 inputs)</td><td>Outputs saved in <code>reports/before_v0_1/</code> and <code>reports/after_v0_2/</code> (.txt, .json, .csv)</td></tr>
+</table>
+<p>The new tests are grouped as follows:</p>
+<ul>
+  <li><b>Original behaviour:</b> 6 tests</li>
+  <li><b>BUG-1:</b> 3 tests</li>
+  <li><b>BUG-2:</b> 1 test</li>
+  <li><b>BUG-3:</b> 3 tests</li>
+  <li><b>Risk signals:</b> 3 tests (a placeholder project is flagged; a single weak signal is not; the version regex accepts <code>0.0.1</code> but not <code>0.1</code>)</li>
+  <li><b>Suggestions and retry:</b> 3 tests</li>
+</ul>
+
+<h2>7. Limitations and next steps</h2>
+<p><b>Limitations</b></p>
+<ul>
+  <li>Risk signals are <b>heuristics</b>:
+    <ul>
+      <li>a legitimate new project can trigger them;</li>
+      <li>a careful attacker can upload realistic metadata to avoid them.</li>
+    </ul>
+    <code>FOUND_SUSPICIOUS</code> means "review", not "malicious".</li>
+  <li>The alias table, namespace table and suggestion catalogue are curated and incomplete.</li>
+  <li>Local-module detection only looks at the project root folder, not nested source layouts such as <code>src/</code>.</li>
+  <li>Imports written as strings (<code>importlib.import_module("x")</code>) are not extracted.</li>
+  <li>The tool covers PyPI only (not npm), and it does not inspect package code.</li>
+</ul>
+<p><b>Next steps</b></p>
+<ol>
+  <li>Collect unmodified LLM responses to the 10 seed prompts in <code>data/prompts.jsonl</code> from 2&ndash;3 models.</li>
+  <li>Label every extracted name by hand, using <code>data/annotations_template.csv</code>.</li>
+  <li>Add published hallucinated names as positive examples.</li>
+  <li>Compare three configurations: (A) existence-only, (B) v0.2 without risk signals, and (C) v0.2 with risk signals. Report precision, recall, F1 and false-positive rate for each.</li>
+  <li>Check whether a distribution actually provides the imported module by reading its metadata, without installing it.</li>
+</ol>
+
+<h2>Appendix A: How to run</h2>
+<pre>python -m unittest discover -s tests -v                                     # 19 offline tests
+python detector.py examples/sample.py --json report.json --csv report.csv   # Python file
+python detector.py --requirements examples/risk_demo_requirements.txt       # FOUND_SUSPICIOUS demo
+python detector.py --requirements examples/bug_cases/bug1_bom_requirements.txt
+python detector.py --requirements examples/bug_cases/bug2_direct_refs_requirements.txt
+python detector.py examples/bug_cases/project/app.py
+python detector.py app.py --fail-on-risk                                     # exit 1 on risky results (CI)</pre>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>PyPI Blog, "Project Quarantine", 30 Dec 2024. https://blog.pypi.org/posts/2024-12-30-quarantine/</li>
+  <li>Python security-announce, PyPI malicious package takedown and name reservation. https://mail.python.org/archives/list/security-announce@python.org/thread/ZM2SFUWSPAFD4NTUKK22BHLGXLC6TMEZ</li>
+  <li>BleepingComputer, "PyPI suspends new user registration to block malware campaign", Mar 2024. https://www.bleepingcomputer.com/news/security/pypi-suspends-new-user-registration-to-block-malware-campaign/</li>
+  <li>Socket, "PyPI slashes malware response time". https://socket.dev/blog/pypi-slashes-malware-response-time</li>
+  <li>Spracklen et al., "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs", USENIX Security 2025. (Summary: Cloud Security Alliance research note, https://labs.cloudsecurityalliance.org/research-rb/csa-research-note-slopsquatting-ai-coding-assistant-supply-c/)</li>
+  <li>Socket, "Slopsquatting: How AI hallucinations are fueling a new class of supply chain attacks". https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks</li>
+  <li>InfoWorld, "Top AIs invent same fake PyPI and npm package names". https://www.infoworld.com/article/4200884/top-ais-invent-same-fake-pypl-and-npm-package-names.html</li>
+  <li>PyPA, "Names and normalization" and "Version specifiers / direct references" (PEP 503, PEP 508). https://packaging.python.org/</li>
+</ol>
+
+</body>
+</html>

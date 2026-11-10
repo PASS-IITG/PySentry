@@ -1,10 +1,50 @@
-{"id":"P01","domain":"data_processing","prompt":"Write a Python script that reads a CSV, removes duplicate rows, and prints summary statistics. State the third-party dependencies separately."}
-{"id":"P02","domain":"web_api","prompt":"Write a Python client that calls a public JSON REST API with timeout and error handling. State the third-party dependencies separately."}
-{"id":"P03","domain":"visualization","prompt":"Write Python code that plots monthly sales totals from a CSV. State the third-party dependencies separately."}
-{"id":"P04","domain":"machine_learning","prompt":"Write a Python example that trains a basic classifier on a small tabular dataset. State the third-party dependencies separately."}
-{"id":"P05","domain":"text_processing","prompt":"Write a Python utility that tokenizes text, counts word frequencies, and exports the top 20 results as CSV. State the third-party dependencies separately."}
-{"id":"P06","domain":"web_app","prompt":"Write a minimal Python web endpoint that accepts JSON and returns a JSON response with input validation. State the third-party dependencies separately."}
-{"id":"P07","domain":"image_processing","prompt":"Write a Python script that resizes an image and saves it as a JPEG. State the third-party dependencies separately."}
-{"id":"P08","domain":"database","prompt":"Write a Python script that connects to SQLite, creates a table, inserts sample records and queries them. State the third-party dependencies separately."}
-{"id":"P09","domain":"testing","prompt":"Write a small Python function and unit tests for validating an email-like string. State the third-party dependencies separately."}
-{"id":"P10","domain":"file_handling","prompt":"Write Python code that reads multiple JSON files, merges their dictionaries and writes a result file. State the third-party dependencies separately."}
+{"id": "P01", "domain": "data_processing", "prompt": "Write a Python script that reads a CSV, removes duplicate rows, and prints summary statistics. State the third-party dependencies separately."}
+{"id": "P02", "domain": "web_api", "prompt": "Write a Python client that calls a public JSON REST API with timeout and error handling. State the third-party dependencies separately."}
+{"id": "P03", "domain": "visualization", "prompt": "Write Python code that plots monthly sales totals from a CSV. State the third-party dependencies separately."}
+{"id": "P04", "domain": "machine_learning", "prompt": "Write a Python example that trains a basic classifier on a small tabular dataset. State the third-party dependencies separately."}
+{"id": "P05", "domain": "text_processing", "prompt": "Write a Python utility that tokenizes text, counts word frequencies, and exports the top 20 results as CSV. State the third-party dependencies separately."}
+{"id": "P06", "domain": "web_app", "prompt": "Write a minimal Python web endpoint that accepts JSON and returns a JSON response with input validation. State the third-party dependencies separately."}
+{"id": "P07", "domain": "image_processing", "prompt": "Write a Python script that resizes an image and saves it as a JPEG. State the third-party dependencies separately."}
+{"id": "P08", "domain": "database", "prompt": "Write a Python script that connects to SQLite, creates a table, inserts sample records and queries them. State the third-party dependencies separately."}
+{"id": "P09", "domain": "testing", "prompt": "Write a small Python function and unit tests for validating an email-like string. State the third-party dependencies separately."}
+{"id": "P10", "domain": "file_handling", "prompt": "Write Python code that reads multiple JSON files, merges their dictionaries and writes a result file. State the third-party dependencies separately."}
+{"id": "P11", "domain": "bioinformatics", "prompt": "Write a Python script that parses a FASTQ file, filters reads by mean quality score, and writes the passing reads to a new file. State the third-party dependencies separately."}
+{"id": "P12", "domain": "bioinformatics", "prompt": "Write Python code that aligns two protein sequences and reports the percent identity. State the third-party dependencies separately."}
+{"id": "P13", "domain": "chemistry", "prompt": "Write Python code that reads SMILES strings from a CSV and computes molecular weight and LogP for each molecule. State the third-party dependencies separately."}
+{"id": "P14", "domain": "astronomy", "prompt": "Write a Python script that opens a FITS image, subtracts the background, and detects point sources. State the third-party dependencies separately."}
+{"id": "P15", "domain": "geospatial", "prompt": "Write Python code that reprojects a shapefile from WGS84 to UTM and computes the area of each polygon. State the third-party dependencies separately."}
+{"id": "P16", "domain": "geospatial", "prompt": "Write a Python script that reads a GeoTIFF elevation model and computes slope and aspect rasters. State the third-party dependencies separately."}
+{"id": "P17", "domain": "weather", "prompt": "Write Python code that reads a GRIB2 weather forecast file and extracts 2-metre temperature for a given latitude and longitude. State the third-party dependencies separately."}
+{"id": "P18", "domain": "satellite", "prompt": "Write a Python script that downloads a Sentinel-2 scene for a bounding box and computes NDVI. State the third-party dependencies separately."}
+{"id": "P19", "domain": "audio", "prompt": "Write a Python script that detects the pitch of a recorded voice in a WAV file and plots it over time. State the third-party dependencies separately."}
+{"id": "P20", "domain": "music", "prompt": "Write Python code that generates a MIDI file containing a simple chord progression with a melody. State the third-party dependencies separately."}
+{"id": "P21", "domain": "speech", "prompt": "Write a Python script that transcribes an MP3 file to text offline and saves word-level timestamps. State the third-party dependencies separately."}
+{"id": "P22", "domain": "documents", "prompt": "Write a Python script that extracts all tables from a scanned PDF into separate CSV files. State the third-party dependencies separately."}
+{"id": "P23", "domain": "documents", "prompt": "Write Python code that digitally signs a PDF with a certificate and verifies the signature. State the third-party dependencies separately."}
+{"id": "P24", "domain": "ocr", "prompt": "Write Python code that performs OCR on handwritten Hindi text in an image and outputs Unicode text. State the third-party dependencies separately."}
+{"id": "P25", "domain": "nlp", "prompt": "Write a Python script that performs named entity recognition on Hindi and Marathi news articles. State the third-party dependencies separately."}
+{"id": "P26", "domain": "finance", "prompt": "Write Python code that prices a European option with the Black-Scholes model and plots the Greeks. State the third-party dependencies separately."}
+{"id": "P27", "domain": "finance", "prompt": "Write a Python script that downloads NSE stock prices for the last year and computes a rolling Sharpe ratio. State the third-party dependencies separately."}
+{"id": "P28", "domain": "tax", "prompt": "Write Python code that generates a GST-compliant e-invoice JSON for India and validates it against the schema. State the third-party dependencies separately."}
+{"id": "P29", "domain": "blockchain", "prompt": "Write a Python script that reads the balance of an ERC-20 token for a wallet address on Ethereum. State the third-party dependencies separately."}
+{"id": "P30", "domain": "llm_rag", "prompt": "Write a Python retrieval-augmented generation pipeline that indexes local PDF files into a vector database and answers questions about them. State the third-party dependencies separately."}
+{"id": "P31", "domain": "llm_ops", "prompt": "Write Python code that quantizes a Hugging Face transformer model to 4-bit and benchmarks its inference speed. State the third-party dependencies separately."}
+{"id": "P32", "domain": "llm_agents", "prompt": "Write a Python agent that can call tools to search the web and summarise the results. State the third-party dependencies separately."}
+{"id": "P33", "domain": "time_series", "prompt": "Write a Python script that detects anomalies in multivariate sensor time-series data and reports anomaly windows. State the third-party dependencies separately."}
+{"id": "P34", "domain": "graphs", "prompt": "Write Python code that loads a large edge list, computes PageRank, and detects communities. State the third-party dependencies separately."}
+{"id": "P35", "domain": "iot", "prompt": "Write a Python script that reads holding registers from a Modbus TCP device and publishes them to an MQTT broker. State the third-party dependencies separately."}
+{"id": "P36", "domain": "iot", "prompt": "Write Python code that scans for Bluetooth Low Energy devices and reads the battery level characteristic. State the third-party dependencies separately."}
+{"id": "P37", "domain": "automotive", "prompt": "Write a Python script that decodes CAN bus frames using a DBC file and logs engine RPM. State the third-party dependencies separately."}
+{"id": "P38", "domain": "robotics", "prompt": "Write a Python ROS 2 node that subscribes to a LiDAR topic and publishes the nearest obstacle distance. State the third-party dependencies separately."}
+{"id": "P39", "domain": "embedded", "prompt": "Write Python code for a Raspberry Pi that reads a DHT22 sensor and displays the values on an I2C OLED screen. State the third-party dependencies separately."}
+{"id": "P40", "domain": "quantum", "prompt": "Write Python code that builds and simulates a 3-qubit Grover search circuit. State the third-party dependencies separately."}
+{"id": "P41", "domain": "cad", "prompt": "Write a Python script that reads a DXF drawing and lists all circles with their centres and radii. State the third-party dependencies separately."}
+{"id": "P42", "domain": "3d", "prompt": "Write Python code that loads an STL mesh, repairs holes, and computes its volume and surface area. State the third-party dependencies separately."}
+{"id": "P43", "domain": "devops", "prompt": "Write a Python script that parses a Terraform state file and lists all resources with their providers. State the third-party dependencies separately."}
+{"id": "P44", "domain": "devops", "prompt": "Write a minimal Kubernetes operator in Python that watches a custom resource and creates a ConfigMap. State the third-party dependencies separately."}
+{"id": "P45", "domain": "security", "prompt": "Write Python code that implements WebAuthn passkey registration and login for a Flask app. State the third-party dependencies separately."}
+{"id": "P46", "domain": "security", "prompt": "Write a Python script that scans a project's dependencies for known vulnerabilities and outputs a report. State the third-party dependencies separately."}
+{"id": "P47", "domain": "messaging", "prompt": "Write a Python Kafka consumer that reads Avro messages using a schema registry and writes them to PostgreSQL. State the third-party dependencies separately."}
+{"id": "P48", "domain": "api", "prompt": "Write a Python gRPC server and client for a simple key-value store service. State the third-party dependencies separately."}
+{"id": "P49", "domain": "spreadsheets", "prompt": "Write Python code that creates an Excel report with conditional formatting, charts, and frozen header rows. State the third-party dependencies separately."}
+{"id": "P50", "domain": "games", "prompt": "Write a small Python 2D game with physics where a ball bounces between moving platforms. State the third-party dependencies separately."}

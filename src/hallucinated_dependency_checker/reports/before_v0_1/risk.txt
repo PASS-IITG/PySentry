@@ -1,0 +1,19 @@
+
+G4 package check: examples\risk_demo_requirements.txt
+========================================================================
+[FOUND       ] C
+  A public PyPI project with this name was found.
+  Latest listed version: 0.1.0
+[FOUND       ] https
+  A public PyPI project with this name was found.
+  Latest listed version: 0.0
+[FOUND       ] Pillow
+  A public PyPI project with this name was found.
+  Latest listed version: 13.0.0
+[FOUND       ] requests
+  A public PyPI project with this name was found.
+  Latest listed version: 2.34.2
+
+Note: NOT_FOUND means not found on public PyPI at lookup time. It does not prove a package was hallucinated or malicious.
+Note: import-name/distribution-name mapping is incomplete in this prototype. No packages are installed.
+

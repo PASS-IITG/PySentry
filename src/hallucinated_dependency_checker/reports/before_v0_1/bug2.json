@@ -1,0 +1,56 @@
+[
+  {
+    "requested_name": "C",
+    "normalized_name": "c",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Android battery history analyZer",
+    "version": "0.1.0",
+    "checked_at_utc": "2026-11-10T06:25:02+00:00",
+    "suggestions": null
+  },
+  {
+    "requested_name": "foo",
+    "normalized_name": "foo",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "UNKNOWN",
+    "version": ".1",
+    "checked_at_utc": "2026-11-10T06:25:02+00:00",
+    "suggestions": null
+  },
+  {
+    "requested_name": "git",
+    "normalized_name": "git",
+    "status": "NOT_FOUND",
+    "summary": "PyPI returned HTTP 404 at lookup time; this is a candidate for review, not proof of hallucination or malice.",
+    "project_summary": "",
+    "version": "",
+    "checked_at_utc": "2026-11-10T06:25:03+00:00",
+    "suggestions": [
+      "scikit-learn",
+      "scipy",
+      "httpx"
+    ]
+  },
+  {
+    "requested_name": "https",
+    "normalized_name": "https",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "",
+    "version": "0.0",
+    "checked_at_utc": "2026-11-10T06:25:03+00:00",
+    "suggestions": null
+  },
+  {
+    "requested_name": "requests",
+    "normalized_name": "requests",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python HTTP for Humans.",
+    "version": "2.34.2",
+    "checked_at_utc": "2026-11-10T06:25:04+00:00",
+    "suggestions": null
+  }
+]

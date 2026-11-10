@@ -1,0 +1,19 @@
+
+G4 package check: examples\bug_cases\project\app.py
+========================================================================
+[FOUND       ] attr
+  A public PyPI project with this name was found.
+  Latest listed version: 0.3.2
+[FOUND       ] config
+  A public PyPI project with this name was found.
+  Latest listed version: 0.5.1
+[FOUND       ] google
+  A public PyPI project with this name was found.
+  Latest listed version: 3.0.0
+[FOUND       ] utils
+  A public PyPI project with this name was found.
+  Latest listed version: 1.0.2
+
+Note: NOT_FOUND means not found on public PyPI at lookup time. It does not prove a package was hallucinated or malicious.
+Note: import-name/distribution-name mapping is incomplete in this prototype. No packages are installed.
+

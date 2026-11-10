@@ -1,0 +1,5 @@
+# Risk-signal demo: names that exist on PyPI
+requests
+Pillow
+https
+C
