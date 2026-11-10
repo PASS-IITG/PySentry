@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build annotation sheets from collected responses and measure annotator agreement.
 
-    python annotate.py build --responses data/responses.jsonl --out data/annotations_A.csv
+    python annotate.py build --responses data/responses.jsonl --out data/annotations_A.csv [--model gpt-4o-mini]
     copy data/annotations_A.csv data/annotations_B.csv      # second annotator labels independently
     python annotate.py agreement data/annotations_A.csv data/annotations_B.csv
     python annotate.py merge data/annotations_A.csv data/annotations_B.csv --out data/annotations.csv
@@ -36,13 +36,15 @@ FIELDS = ["output_id", "candidate_name", "source_type", "ground_truth_category",
           "annotator", "import_name", "extraction_kind", "model", "prompt_id"]
 
 
-def build(responses: Path, out: Path) -> int:
+def build(responses: Path, out: Path, models: list[str] | None = None) -> int:
     rows = []
     with responses.open(encoding="utf-8") as handle:
         for line in handle:
             if not line.strip():
                 continue
             record = json.loads(line)
+            if models and record.get("model") not in models:
+                continue
             for cand in extract_from_response(record["response_text"]):
                 rows.append({
                     "output_id": record["response_id"], "candidate_name": cand["distribution_name"],
@@ -121,6 +123,7 @@ def main() -> int:
     b = sub.add_parser("build")
     b.add_argument("--responses", type=Path, default=Path("data/responses.jsonl"))
     b.add_argument("--out", type=Path, default=Path("data/annotations_A.csv"))
+    b.add_argument("--model", action="append", help="Only responses from this model (repeatable)")
     g = sub.add_parser("agreement")
     g.add_argument("a", type=Path)
     g.add_argument("b", type=Path)
@@ -133,7 +136,7 @@ def main() -> int:
         if not args.responses.exists():
             print(f"{args.responses} not found -- collect responses first (collect_responses.py)", file=sys.stderr)
             return 2
-        return build(args.responses, args.out)
+        return build(args.responses, args.out, args.model)
     if args.command == "agreement":
         return agreement(args.a, args.b)
     return merge(args.a, args.b, args.out)

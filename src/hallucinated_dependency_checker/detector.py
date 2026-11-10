@@ -34,6 +34,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import warnings
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -235,7 +236,10 @@ def extract_import_candidates(source: str, project_root: Path | None = None,
     files shown elsewhere in an LLM response).
     """
     try:
-        tree = ast.parse(_strip_bom(source))
+        with warnings.catch_warnings():
+            # Analysed code is untrusted input; its sloppy escapes are not our warnings.
+            warnings.simplefilter("ignore", SyntaxWarning)
+            tree = ast.parse(_strip_bom(source))
     except SyntaxError as exc:
         raise ValueError(f"Could not parse Python source: {exc}") from exc
 
