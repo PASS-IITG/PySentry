@@ -1,59 +1,128 @@
-# CS-5187 — Term Project
+# Exists Is Not Enough: Checking LLM-Suggested Python Dependencies Before They Are Installed
 
-This repository is your starting point for the CS-5187 term project. It has two
-parts:
+CS-5187 term project, Group G4 (IIT Guwahati)
+**Team:** Abhideep Bishui, Dibya Pratim Kashyap
+
+Chat assistants sometimes tell developers to `pip install` Python packages that
+do not exist. Anyone can register such a name on PyPI and fill it with malware
+(*slopsquatting*). Checking that a package exists does not help once the name
+is taken. **DepCheck** reads a Python file, a `requirements.txt` or a raw LLM
+answer, works out which package names would really be installed, looks them up
+on PyPI, and scores the metadata of the names that exist. Risk signals are
+offset by trust signals, so being new alone never flags a project.
+
+**Headline result.** On a benchmark of 24 published hallucinated names and 40
+established packages, DepCheck flags 23 of the 24 hallucinated names and none of
+the established ones (recall 0.958, false positive rate 0). An existence-only
+check reaches recall 0.917.
+
+## Repository layout
 
 ```
-paper/    the report, in FSE (ACM acmsmall) LaTeX format  ← write here
-src/      your code (tool, scripts, experiments, data)     ← code here
+paper/                               the paper (ACM/FSE LaTeX sources)
+  G4_paper.pdf                       compiled paper
+  sections/                          one .tex file per section
+  data/                              inputs and timings of the cost measurement (RQ4)
+src/hallucinated_dependency_checker/
+  detector.py                        the checker (standard library only)
+  llm_extract.py                     reads dependencies out of raw LLM answers
+  collect_responses.py               collects LLM answers (OpenAI / Anthropic API, or manual)
+  annotate.py                        builds annotation sheets, Cohen's kappa, merging
+  evaluate.py                        benchmark / annotated-data / newest-PyPI evaluation
+  tests/                             49 offline unit tests
+  data/                              prompts, 300 LLM responses, annotation sheets,
+                                     benchmark, cached PyPI responses
+  reports/eval/                      every evaluation output used in the paper
+  baseline_v0_3/                     frozen v0.3 code (before looking at the LLM data)
+  README.md                          detailed documentation of the tool
+LICENSE                              MIT (see the data exception inside)
 ```
 
-Your project can be in **any** area of the course: static analysis, dynamic
-analysis / testing, or software engineering more broadly (empirical studies,
-program repair, refactoring, build systems, …). The template does not assume a
-particular topic.
+## Requirements
 
-## What to do
+- **Python 3.10 or newer** (developed and measured with Python 3.14.0 on Windows 11).
+- **No third-party packages** for the checker, the tests and the evaluation.
+- Internet access to `pypi.org` for live checks. The benchmark reproduction below
+  runs from the committed cache and needs no network.
+- Only for collecting new LLM responses: `pip install openai` (or `anthropic`)
+  and an API key in the environment variable `OPENAI_API_KEY`.
 
-1. **Put your code in `src/`.** Everything that produces a result or a number in
-   your paper goes there, with a note on how to build and run it. See
-   [`src/README.md`](src/README.md).
-2. **Write your report in `paper/`.** Edit the section files in
-   `paper/sections/`. Build the PDF with:
-   ```sh
-   cd paper
-   make          # builds paper/main.pdf
-   make check    # checks for leftover TODOs, banned words, undefined refs, page limit
-   ```
-3. **Address the five graded parts.** In `paper/`, each is flagged with a red
-   `FOCUS` box that says what it must contain. Write the section, then **delete
-   that `\focus{...}` line** (keep the section). The graded parts are:
+There is nothing to build.
 
-   | Part | Where |
-   |------|-------|
-   | Motivating example | `sections/introduction.tex` |
-   | Workflow | `sections/approach.tex` |
-   | Research questions | `sections/evaluation.tex` |
-   | Related work | `sections/related.tex` |
-   | Threats to validity | `sections/threats.tex` |
+## Reproduce the headline result (one command)
 
-4. **Finish clean.** A submittable report has **zero** red `\focus` and **zero**
-   `\todo`, and `make check` passes. Use
-   [`paper/CHECKLIST.md`](paper/CHECKLIST.md) before you submit.
-
-## Rules that matter (see `paper/STYLE.md`)
-
-- Every number in the paper comes from a real run of your code in `src/` — never
-  invented or rounded from memory.
-- The motivating example must be **real**, with exact numbers.
-- Cite only papers you have verified; fabricated citations are not accepted.
-- Write in plain, simple English.
-
-## Submitting
-
-Commit both your `src/` code and your `paper/` sources (not the built PDF — it is
-gitignored). Make sure the repository builds from a clean checkout:
-
-```sh
-cd paper && make
+```bash
+cd src/hallucinated_dependency_checker
+python evaluate.py benchmark --out reports/eval/repro
 ```
+
+This writes `reports/eval/repro/results.md`. Row `C_risk_v03` shows TP 23, FP 0,
+FN 1, recall 0.958, FPR 0.000; row `A_existence_only` shows recall 0.917. The PyPI
+responses come from `data/cache/` (collected on 2026-11-10).
+
+Note: the "new project" signal is measured against today's date. After about
+2027-01-20, `pandas-easy-pivot` is no longer younger than 90 days, so a re-run
+may report one positive fewer. The original output is kept in
+`reports/eval/benchmark/`.
+
+## Run the checker
+
+```bash
+cd src/hallucinated_dependency_checker
+
+# a raw LLM answer (code blocks, pip install lines, dependency lists)
+python detector.py --response examples/llm_response_example.md
+
+# a requirements file
+python detector.py --requirements examples/requirements.txt
+
+# a Python file (parsed, never executed)
+python detector.py examples/sample.py
+
+# in CI: exit code 1 if any name is NOT_FOUND, FOUND_SUSPICIOUS or NEEDS_REVIEW
+python detector.py --requirements requirements.txt --fail-on-risk
+```
+
+Statuses: `FOUND`, `FOUND_SUSPICIOUS`, `NOT_FOUND`, `LOOKUP_ERROR`, `LOCAL`,
+`NEEDS_REVIEW`, `NON_PYPI`. `NOT_FOUND` means "not on public PyPI at lookup
+time", not proof of a hallucination. No package is ever installed.
+Add `--json out.json` or `--csv out.csv` for machine-readable output.
+
+## Run the tests
+
+```bash
+cd src/hallucinated_dependency_checker
+python -m unittest discover -s tests
+```
+
+Expected: `Ran 49 tests ... OK`. The tests mock the network and run offline.
+
+## Other experiments in the paper
+
+```bash
+cd src/hallucinated_dependency_checker
+python evaluate.py newest            # RQ2: 40 newest PyPI projects (live, results change daily)
+python detector.py --requirements ../../paper/data/cost_input_64_names.txt   # RQ4: timing
+```
+
+RQ3 (150 `gpt-4o-mini` answers) is documented in `reports/eval/preview/`. The
+full pipeline (collect, annotate, evaluate) is described in
+`src/hallucinated_dependency_checker/README.md`.
+
+## Bugs reported upstream
+
+| Report | Project | State |
+|---|---|---|
+| None filed | – | – |
+
+We filed no upstream bug reports, pull requests or patches. The three bugs
+described in the paper (UTF-8 BOM in requirements files; URL/VCS/path
+requirement lines; local and namespace imports confirmed through unrelated PyPI
+projects) are bugs in our own tool. They are fixed and covered by regression
+tests.
+
+## Licence
+
+Code: MIT, see [LICENSE](LICENSE). The 20 benchmark rows derived from the
+[DepScope Hallucinations Dataset](https://github.com/cuttalo/depscope-hallucinations-dataset)
+are CC BY-NC-SA 4.0 (Vincenzo Rubino) and are not covered by the MIT licence.
