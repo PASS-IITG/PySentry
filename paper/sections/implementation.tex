@@ -1,6 +1,22 @@
 \section{Implementation}
 \label{sec:impl}
-%% Optional. Language, size (lines of code, number of modules), what it
-%% depends on (versions), how it is tested (unit tests, a hand-counted
-%% fixture). Pitfalls met while building it are worth a short paragraph each.
-\todo{Implementation.}
+
+\tool is written in Python and the checker uses only the standard library. The
+code has 1{,}776 lines in five modules: the checker (\texttt{detector.py}, 726
+lines), response extraction (\texttt{llm\_extract.py}, 284), response collection
+(\texttt{collect\_responses.py}, 321), annotation tools (\texttt{annotate.py},
+146) and evaluation (\texttt{evaluate.py}, 299). The collection script uses the
+official \texttt{openai} SDK; the checker itself needs no third-party package.
+There are 49 offline unit tests (552 lines) that mock the network; all pass.
+
+\paragraph{Bugs we found in our own tool.} Three bugs in v0.2 made the checker
+report wrong results, and each now has a regression test: (i)~a requirements
+file saved with a UTF-8 byte order mark turned the first name into an invalid
+one; (ii)~URL, VCS and local-path requirement lines were read as package names;
+(iii)~local and namespace imports were looked up on PyPI and could be
+``confirmed'' by an unrelated project with the same name. Bug~(iii) is the most
+dangerous kind: it gives a wrong \st{FOUND}, not a wrong warning.
+
+\paragraph{Caching for evaluation.} The evaluation script stores every PyPI
+response in a local cache, so that a second run of the evaluation gives the same
+numbers even if PyPI changes. The checker itself does not cache.

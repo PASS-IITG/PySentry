@@ -1,28 +1,109 @@
 \section{Approach}
 \label{sec:approach}
-%% Start with the figure and the main idea in 2-3 sentences.
-%% One \subsection per step, titled "Step N: ..." matching the figure numbers.
-%% Say what is NOT new: "We do not claim this step as new. Everything after it is."
-%% Lists of actions use (i)~...; (ii)~...; inline.
 
-\focus{\textbf{Workflow.} Show how your method works end to end. Start with
-  the overview figure (Figure~\ref{fig:overview}) and state the main idea in
-  2--3 sentences: what goes in, what comes out, what loops, what is
-  expensive. Then one \texttt{\textbackslash subsection} per numbered box in
-  the figure --- the step numbers in the text must match the figure. Say
-  plainly which steps are yours and which you reuse (``We do not claim this
-  step as new'').}
-
-Figure~\ref{fig:overview} shows the steps of \tool. The main idea is
-\todo{one sentence}.
+Figure~\ref{fig:overview} shows the four steps of \tool. A file or LLM response
+goes in; one status per dependency name comes out. The main idea is to decide
+first \emph{which} name the developer will install, and only then ask the
+registry about that name. For names that exist, \tool asks a second question:
+does the metadata look like a real project, or like a placeholder? No step
+loops. The only expensive part is network access: one PyPI request per unique
+name, and for young projects one request to the linked repository.
 
 \begin{figure}[t]
   \centering
   \input{figures/overview}
-  \caption{Overview of \tool. \todo{What loops, what is expensive.}}
+  \caption{Overview of \tool. Steps 1 and 2 run offline and decide which names
+    are looked up at all; Step 3 costs one PyPI request per unique name; Step 4
+    adds one repository request only for young projects. Each output box lists
+    the statuses a name can leave with at that step.}
   \label{fig:overview}
 \end{figure}
 
-\subsection{Step 1: \todo{Name}}
+\subsection{Step 1: Extract Candidate Names}
 \label{sec:step1}
-\todo{Text.}
+\tool accepts three kinds of input. For a Python file, it parses the source with
+Python's \texttt{ast} module and collects \texttt{import} and
+\texttt{from \ldots import} targets; the file is never executed. For a
+requirements file, it reads one requirement per line, strips a UTF-8 byte order
+mark, and skips URL, VCS and local-path lines, because these do not name a PyPI
+project. For a raw LLM response, it reads (i)~fenced code blocks, parsed as
+Python; (ii)~\texttt{pip install} and \texttt{poetry add} commands;
+(iii)~requirements blocks; and (iv)~``Dependencies:'' lists. Each candidate
+keeps the text it came from, so that a developer can see why it was reported.
+We do not claim the parsing as new; it is the part where most of our own bugs
+were (Section~\ref{sec:rq3}).
+
+\subsection{Step 2: Resolve Names}
+\label{sec:step2}
+Each candidate is classified before any lookup: (i)~standard-library modules
+(322 names in total: \texttt{sys.stdlib\_module\_names} plus 25 modules
+removed in recent Python versions) are dropped; (ii)~modules that exist as files in the
+project folder, or that the same LLM response defines, are reported as
+\st{LOCAL}; (iii)~13 ROS~2 package names are reported as \st{NON\_PYPI};
+(iv)~45 import names are mapped to their distribution names (for example
+\pkg{cv2}$\to$\pkg{opencv-python}, \pkg{can}$\to$\pkg{python-can});
+(v)~imports under the \pkg{google} and \pkg{azure} namespaces are mapped by
+prefix (for example \pkg{google.cloud.storage}$\to$\pkg{google-cloud-storage}),
+and are reported as \st{NEEDS\_REVIEW} when no prefix matches, so that \tool
+does not confirm an unrelated project. The tables are small and hand-written; we
+do not claim them as complete (Section~\ref{sec:discussion}).
+
+\subsection{Step 3: Look Up PyPI}
+\label{sec:step3}
+For each remaining distribution name, \tool queries the PyPI JSON
+API~\cite{pypijson}. HTTP 404 gives \st{NOT\_FOUND}. Timeouts, HTTP 429 and
+server errors are retried once and otherwise give \st{LOOKUP\_ERROR}, so that a
+network problem is never reported as a hallucination. For \st{NOT\_FOUND} names,
+\tool lists up to three similar names from a short list of popular packages
+using \texttt{difflib}. These are hints for review, not corrections.
+
+\subsection{Step 4: Score the Metadata of Existing Projects}
+\label{sec:step4}
+
+\begin{table}[t]
+  \caption{Signals of the v0.3 score. A name is \st{FOUND\_SUSPICIOUS} when the
+    sum is 3 or more, or when a hard signal fires. \emph{Weight}: points added
+    (risk) or removed (trust). Young = first release less than 90 days ago.}
+  \label{tab:signals}
+  \footnotesize
+  \begin{tabular}{lrlr}
+    \toprule
+    Risk signal & Weight & Trust signal & Weight \\
+    \midrule
+    new project (young) & $+1$ & source repository link & $-2$ \\
+    few releases ($\leq 2$) & $+1$ & repository page exists & $-1$ \\
+    placeholder version (0.0, 0.0.1) & $+2$ & description $\geq 300$ chars$^{*}$ & $-1$ \\
+    empty summary & $+1$ & licence and classifiers$^{*}$ & $-1$ \\
+    missing description & $+1$ & & \\
+    no project links & $+1$ & & \\
+    no uploaded files (hard) & $+3$ & & \\
+    repository link broken, young (hard) & $+2$ & & \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize $^{*}$For young projects these count only when a repository link
+  is present, because they cost an attacker nothing to fake.}
+\end{table}
+
+A project that exists can still be the wrong one. \tool computes a weighted risk
+score from the metadata (Table~\ref{tab:signals}) and subtracts trust signals.
+Two design rules follow from the goal in Section~\ref{sec:problem}. First,
+newness alone scores at most 2, below the threshold of 3, so a new project with
+normal metadata is not flagged. Second, the trust signals that an attacker can
+write for free (a long description, a licence) count only when the project also
+links a source repository; a link back to \texttt{pypi.org} is not counted as a
+project link. For young projects, \tool checks that the linked repository page
+exists; a broken link is a hard signal.
+
+An earlier version (v0.2) used a simpler rule: flag when at least two of seven
+risk signals fire, with no trust offset. We keep it as a baseline
+(Section~\ref{sec:baselines}).
+
+\paragraph{Statuses.} \tool reports \st{FOUND}, \st{FOUND\_SUSPICIOUS},
+\st{NOT\_FOUND}, \st{LOOKUP\_ERROR}, \st{LOCAL}, \st{NEEDS\_REVIEW} or
+\st{NON\_PYPI}. Its wording is careful on purpose: \st{NOT\_FOUND} means ``not on
+public PyPI at lookup time'', not ``malicious'', and \st{FOUND} means only that a
+project with this name exists. With \texttt{--fail-on-risk}, \tool exits with
+code~1 when any name is \st{NOT\_FOUND}, \st{FOUND\_SUSPICIOUS} or
+\st{NEEDS\_REVIEW}, so it can run in continuous integration.

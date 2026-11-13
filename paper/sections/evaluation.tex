@@ -1,54 +1,233 @@
 \section{Evaluation}
 \label{sec:eval}
-%% Structure (keep): RQ list -> Subjects -> Baselines -> Measurements
-%% -> Setup -> one \subsection per RQ with Observations.
-%% Each RQ is a plain question a practitioner would ask.
 
-\focus{\textbf{Research questions.} State 2--4 questions a practitioner would
-  actually ask. Each is a plain yes/no or how-much question you can answer
-  with a measurement --- not ``Is our tool good?''. Cover: does it work
-  (\rqref{1}), is it better than a simpler baseline (\rqref{2}), does it
-  change the outcome for a user (\rqref{3}), and what does it cost
-  (\rqref{4}). Every RQ must be answered later by an \texttt{observation}
-  box backed by a number. This is graded.}
-
-We ask \todo{n} questions.
+We ask four questions.
 \begin{itemize}
-  \item[\rqref{1}] \todo{Question?}
-  \item[\rqref{2}] \todo{Question, compared with simpler baselines?}
-  \item[\rqref{3}] \todo{Does it change what tools/users get?}
-  \item[\rqref{4}] What does \tool cost in time \todo{and resources}?
+  \item[\rqref{1}] Does \tool separate published hallucinated names from
+    established packages, and does it beat an existence-only check?
+  \item[\rqref{2}] How often does \tool flag new projects that may be genuine,
+    compared with a rule without trust signals?
+  \item[\rqref{3}] What does \tool report on real LLM responses, and how often
+    is a ``not found'' an error of the checker rather than a hallucination?
+  \item[\rqref{4}] How long does a check take?
 \end{itemize}
 
 \subsection{Subjects}
 \label{sec:subjects}
-%% Selection criteria as an enumerate; exact versions/commits; why these.
-We select \todo{n} subjects with the following criteria:
+We use three subject sets, each chosen for one question:
 \begin{enumerate}
-  \item \todo{criterion, with the reason};
+  \item \textbf{Benchmark} (\rqref{1}): 64 distribution names with labels.
+    20 hallucinated names are the PyPI entries of the DepScope dataset
+    snapshot of 2026-09-20~\cite{depscope2026}; 4 come from the literature
+    (\pkg{huggingface-cli}~\cite{lanyado2024diving}; \pkg{objc},
+    \pkg{rest-framework} and \pkg{tencentcloud}~\cite{churilov2026range}).
+    40 are established packages, including the real packages the hallucinated
+    names imitate. We chose published names so that the labels do not depend
+    on us.
+  \item \textbf{Newest PyPI projects} (\rqref{2}): the 40 newest projects in
+    PyPI's public feed on 2026-11-10. They are unlabelled. We use them to see
+    how much each rule depends on newness alone.
+  \item \textbf{LLM responses} (\rqref{3}): 50 programming prompts from 43 domains
+    (for example IoT, bioinformatics, finance, robotics, LLM agents), each sent 3
+    times to \texttt{gpt-4o-mini} through the official API on 2026-11-10, giving
+    150 responses. We collected 150 more responses from \texttt{gpt-5.4-mini}
+    with the same prompts as a held-out set (Section~\ref{sec:heldout}).
 \end{enumerate}
 
 \subsection{Baselines}
 \label{sec:baselines}
-%% description list; each baseline: what it is, why it is a fair comparison.
 \begin{description}
-  \item[Default.] \todo{}
+  \item[A: existence-only.] Flag a name only when PyPI returns 404. This is the
+    check most advice recommends.
+  \item[B: alias-aware existence.] Like A, after the name resolution of Step~2.
+    On the benchmark, A and B are equal, because benchmark entries are already
+    distribution names.
+  \item[C0: risk signals (v0.2).] A, plus \st{FOUND\_SUSPICIOUS} when at least
+    two of seven risk signals fire, with no trust offset.
+  \item[C: \tool (v0.3).] A, plus the trust-offset score of Step~4, threshold 3.
 \end{description}
+All configurations read the same cached PyPI responses, so they see identical
+registry data.
 
 \subsection{Measurements}
 \begin{description}
-  \item[\rqref{1}.] \todo{What exactly is measured.}
+  \item[\rqref{1}.] TP, FP, TN, FN, precision, recall and FPR
+    (Equation~\ref{eq:metrics}); a sweep of the threshold of C from 1 to 8.
+  \item[\rqref{2}.] The number of the 40 newest projects flagged by C0 and by C.
+  \item[\rqref{3}.] Extracted names and the status of each unique PyPI name, for
+    v0.3 (code frozen before we looked at the responses) and v0.3.1 (after
+    fixes); a manual inspection of every \st{NOT\_FOUND} and
+    \st{FOUND\_SUSPICIOUS} name.
+  \item[\rqref{4}.] Wall-clock time of the checker on the 64 benchmark names,
+    without cache, 3 runs.
 \end{description}
 
 \subsection{Setup}
-%% Machine, OS, compiler/tool versions, time limits, repetitions.
-\todo{Machine, versions, repetitions.}
+All runs used Python 3.14.0 on Windows~11 on a laptop with a home internet
+connection. The benchmark and newest-project runs were made on 2026-11-10 against
+live PyPI, with responses cached for re-runs. The timing runs (\rqref{4}) were
+made on 2026-11-13. The LLM responses were collected with default sampling
+settings; we did not set a seed.
 
-\subsection{\rqref{1}: \todo{Short question}}
+\subsection{\rqref{1}: Benchmark of Published Hallucinations}
 \label{sec:rq1}
-\todo{Table/figure first, then text that reads it.}
+
+\begin{table}[t]
+  \caption{Benchmark results (24 hallucinated, 40 established names). \tool (C)
+    finds one more hallucinated name than an existence-only check, with no
+    false positives. \emph{TP/FN}: hallucinated names flagged / missed;
+    \emph{FP/TN}: established names flagged / not flagged; \emph{FPR}: false
+    positive rate.}
+  \label{tab:benchmark}
+  \footnotesize
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Configuration & TP & FN & FP & TN & Precision & Recall & FPR \\
+    \midrule
+    A existence-only & 22 & 2 & 0 & 40 & 1.000 & 0.917 & 0.000 \\
+    B alias-aware & 22 & 2 & 0 & 40 & 1.000 & 0.917 & 0.000 \\
+    C0 risk signals (v0.2) & 23 & 1 & 0 & 40 & 1.000 & 0.958 & 0.000 \\
+    C \tool (v0.3) & 23 & 1 & 0 & 40 & 1.000 & 0.958 & 0.000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:benchmark} shows the results. 22 of the 24 hallucinated names
+return 404 and are found by every configuration. The other two exist on PyPI.
+\pkg{pandas-easy-pivot} (first release 2026-10-22, one release, no project links)
+scores 3 and is flagged by C and C0 (Figure~\ref{fig:motivating}).
+\pkg{fastapi-turbo} (first release 2026-07-28) is missed: it has one release,
+but it links a repository that exists, has a long description, and has a licence
+and classifiers, so its score is $-4$. From its metadata alone, it looks like a
+real small project. No established package is flagged. In the threshold sweep,
+recall stays 0.958 for thresholds 1 to 3 and drops to 0.917 from 4 upward; FPR
+stays 0 for all thresholds.
 
 \begin{observation}
-\label{obs:first}
-\todo{One claim, with the number that supports it.}
+\label{obs:rq1}
+An existence-only check misses every hallucinated name that has since been
+registered. \tool flags one of the two such names in the benchmark and reaches
+recall 0.958 against 0.917, with no false positives on 40 established packages.
+\end{observation}
+
+\subsection{\rqref{2}: Flags on New Projects}
+\label{sec:rq2}
+
+\begin{table}[t]
+  \caption{Flags on the 40 newest PyPI projects (2026-11-10). The trust offset
+    clears 25 projects that the rule without trust signals flags only for being
+    new. \emph{Flagged}: projects reported as \st{FOUND\_SUSPICIOUS}.}
+  \label{tab:newest}
+  \footnotesize
+  \begin{tabular}{lr}
+    \toprule
+    Rule & Flagged (of 40) \\
+    \midrule
+    C0: at least two risk signals, no trust offset (v0.2) & 39 \\
+    C: trust-offset score, threshold 3 (v0.3) & 14 \\
+    \midrule
+    Flagged by C0 but cleared by C & 25 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Almost every new project is young and has one or two releases, so a rule built
+from risk signals alone flags 39 of 40 (Table~\ref{tab:newest}). With the trust
+offset, \tool flags 14. Of the 25 cleared projects, 23 link a repository that
+exists; the other 2 score 2, because they are young and have few releases but
+show no other risk signal. Of the 14 flagged projects, 11 have no project links
+and 3 link a repository that does not exist. These projects are unlabelled, so we cannot say how many of
+the 14 are harmful; three projects with the same prefix (\pkg{stls-core},
+\pkg{stls-mcp}, \pkg{stls-a2a}) and no links show the kind of upload \tool asks
+a developer to look at.
+
+\begin{observation}
+\label{obs:rq2}
+Newness alone is a poor signal: it fires on 39 of the 40 newest PyPI projects.
+Offsetting it with a verified repository link reduces flags to 14 of 40.
+\end{observation}
+
+\subsection{\rqref{3}: Real LLM Responses}
+\label{sec:rq3}
+
+\begin{table}[t]
+  \caption{\tool on 150 \texttt{gpt-4o-mini} responses. v0.3 was frozen before
+    we read the responses; v0.3.1 fixes the errors we found in them, so its
+    column is optimistic for this data. \emph{Rows}: extracted dependency
+    mentions; \emph{unique}: unique PyPI names looked up.}
+  \label{tab:responses}
+  \footnotesize
+  \begin{tabular}{lrr}
+    \toprule
+    & v0.3 & v0.3.1 \\
+    \midrule
+    Extracted rows & 423 & 388 \\
+    Unique PyPI names looked up & 129 & 110 \\
+    \st{FOUND} & 114 & 108 \\
+    \st{FOUND\_SUSPICIOUS} & 1 & 0 \\
+    \st{NOT\_FOUND} & 14 & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:responses} shows the results. We inspected all 14 names that v0.3
+reported as \st{NOT\_FOUND}. Only 2 look like real hallucinations:
+\pkg{mido-constants} (``use the \texttt{mido} and \texttt{mido-constants}
+libraries'') and \pkg{adafruit-busio} (``\texttt{pip install adafruit-busio}'';
+the real packages are \pkg{adafruit-circuitpython-busio} and
+\pkg{adafruit-blinka}). The other 12 are errors on our side or not third-party
+packages:
+\begin{itemize}
+  \item 4 missing import aliases: \pkg{paho}, \pkg{RPi},
+    \pkg{speech\_recognition}, \pkg{busio};
+  \item 3 ROS~2 packages that are not on PyPI: \pkg{rclpy}, \pkg{std\_msgs},
+    \pkg{sensor\_msgs};
+  \item 3 extraction errors from bold display names in numbered lists:
+    \pkg{Adafruit}, \pkg{OpenCV}, \pkg{web3.py};
+  \item 1 standard-library module removed in Python~3.13 (\pkg{audioop});
+  \item 1 model error, \texttt{pip install json}, a standard-library module.
+\end{itemize}
+
+The \st{FOUND} column hides a worse kind of error. v0.3 looked up the import
+names \pkg{grpc}, \pkg{faiss}, \pkg{camelot}, \pkg{board}, \pkg{community} and
+\pkg{bio} and reported them as \st{FOUND}, but the PyPI projects with these names are not
+the packages the code needs (for example, \pkg{camelot} on PyPI is a Qt GUI
+framework, while the code needs \pkg{camelot-py}). The single
+\st{FOUND\_SUSPICIOUS} name was \pkg{can}: the code used \texttt{import can},
+which needs \pkg{python-can}, and the PyPI project \pkg{can} is a placeholder
+(version 0.0.0, broken repository link). An existence-only check would have
+called it fine. v0.3.1 adds the missing aliases (for example
+\pkg{grpc}$\to$\pkg{grpcio}, \pkg{can}$\to$\pkg{python-can}), the
+\st{NON\_PYPI} status, the removed standard-library modules and the extraction
+fixes; 2 \st{NOT\_FOUND} names remain, the two real hallucinations.
+
+\begin{observation}
+\label{obs:rq3}
+On real responses, the checker's own name resolution is the main source of
+error: 12 of the 14 \st{NOT\_FOUND} names of v0.3 were not hallucinations, and 6
+import names were wrongly confirmed as \st{FOUND} through unrelated projects.
+\end{observation}
+
+\subsection{Held-out Set}
+\label{sec:heldout}
+Because v0.3.1 was tuned on the \texttt{gpt-4o-mini} responses, its numbers in
+Table~\ref{tab:responses} are optimistic. We collected 150 responses from
+\texttt{gpt-5.4-mini} as a held-out set and built an annotation sheet with 370
+extracted rows. Two team members label each row independently, without seeing
+the checker's output; we will report Cohen's $\kappa$ and the precision and
+recall of v0.3.1 on this set. The labelling was not finished when this paper was
+written, so we report no held-out numbers here.
+
+\subsection{\rqref{4}: Cost}
+\label{sec:rq4}
+Checking the 64 benchmark names without cache took 40.2\,s, 35.4\,s and 37.2\,s
+in three runs (mean 37.6\,s, about 0.6\,s per name). The status of every name was
+the same in all three runs. The time is almost all network waiting: the checker
+makes requests one after another. A typical LLM response in our data names fewer
+than 5 packages (388 rows in 150 responses), so a check takes a few seconds.
+
+\begin{observation}
+\label{obs:rq4}
+\tool needs about 0.6\,s per name on a home connection; a typical response is
+checked in a few seconds.
 \end{observation}

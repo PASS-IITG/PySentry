@@ -1,0 +1,5 @@
+Live timing of: python detector.py --requirements cost_input_64_names.txt
+Date: 2026-11-13 (UTC ~18:25), Windows 11, Python 3.14.0, home network, no cache.
+run1 40.2 s
+run2 35.4 s
+run3 37.2 s

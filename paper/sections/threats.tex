@@ -1,16 +1,43 @@
 \section{Threats to Validity}
 \label{sec:threats}
-%% Internal / External / Construct. For each threat: what it is, what we did
-%% about it (itemize if several guards), what remains. Report non-determinism
-%% and LLM run-to-run variation with numbers.
-\focus{\textbf{Threats to validity.} Be honest about what could make your
-  conclusions wrong. Cover all three kinds below. For each: name the threat,
-  say what you did to reduce it (itemise the guards), and what still remains.
-  Report any non-determinism or run-to-run variation with numbers. Graded on
-  honesty, not on having zero threats.}
 
-\paragraph{Internal threats.} \todo{}
+\paragraph{Internal threats.} We built the checker and looked at some of the
+data we evaluate it on.
+\begin{itemize}
+  \item The rule that a README and licence count as trust only when a repository
+    link is present was added after we saw \pkg{pandas-easy-pivot} in the
+    benchmark. The benchmark result for C is therefore not fully independent of
+    the design. The newest-project check (\rqref{2}) was not used to tune this
+    rule.
+  \item v0.3.1 was fixed using the \texttt{gpt-4o-mini} responses. We froze the
+    code of v0.3 before reading them, report v0.3 as the fair number, and
+    present v0.3.1 as error analysis. Claims about v0.3.1 must come from the
+    held-out \texttt{gpt-5.4-mini} labels, which are not finished.
+  \item The judgement that \pkg{mido-constants} and \pkg{adafruit-busio} are
+    hallucinations is ours. Two annotators will label all rows independently,
+    without the checker's output, and we will report Cohen's $\kappa$.
+  \item Benchmark labels from DepScope are never used as a signal inside \tool,
+    which would make the evaluation circular.
+\end{itemize}
 
-\paragraph{External threats.} \todo{Subjects, platform, versions.}
+\paragraph{External threats.} The results may not hold beyond our subjects.
+\begin{itemize}
+  \item The benchmark is small (64 names) and is a convenience sample of
+    published names, not a random sample of LLM output. Only 2 of its 24
+    hallucinated names exist on PyPI, so the squat result rests on two cases.
+  \item We used two OpenAI models and one prompt set of 50 prompts; other models
+    and other prompts may hallucinate different names. LLM output varies from
+    run to run; we used 3 runs per prompt and did not fix a seed.
+  \item PyPI changes every day. A name can be registered, removed or quarantined
+    after our run. We record the run date and cache the responses so that the
+    numbers can be reproduced from the cache. The three timing runs on
+    2026-11-13 gave the same status for all 64 names.
+  \item We studied only Python and PyPI.
+\end{itemize}
 
-\paragraph{Construct threats.} \todo{Does the metric measure what we claim?}
+\paragraph{Construct threats.} Our metrics may not measure what a developer
+cares about. A flag on a newest project (\rqref{2}) is not known to be a false
+positive, because those projects are unlabelled. Recall on published
+hallucinations measures whether \tool flags known names, not whether it stops an
+attack. The timing (\rqref{4}) depends on the network and was measured on one
+home connection.

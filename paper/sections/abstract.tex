@@ -1,11 +1,20 @@
-%% ABSTRACT (150-250 words, one paragraph, no citations, no \ref).
-%% Pattern (from earlier papers):
-%%  1. The problem in 2-3 short sentences. Plain words; what tools do today.
-%%  2. Why it matters: ONE concrete, real case with an exact number
-%%     (e.g. a CVE, a miscompilation, a measured share).
-%%  3. "We present \tool." What it does, in steps, in one or two sentences.
-%%  4. Results with numbers: "On X, \tool ... from A\% to B\%."
-%%  5. One honest lesson or surprise the work taught ("The run also shows ...").
-%% No "novel", no "we propose a framework", no promises without numbers.
-\todo{Problem in two sentences.} \todo{One real case with a number.}
-We present \tool. \todo{What it does.} \todo{Results with numbers.}
+Developers now copy dependency lists from chat assistants. These assistants
+sometimes name Python packages that do not exist, and anyone can register such
+a name on PyPI for free and fill it with malware (\emph{slopsquatting}). Most
+advice stops at ``check that the package exists''. That check fails once the
+name is taken: of 24 published hallucinated names in our benchmark, 2 now exist
+on PyPI, and an existence-only check calls both of them safe. We present
+\tool, a conservative checker that reads a Python file, a requirements file or
+a raw LLM response, maps import names to the names packages are published
+under, looks each name up on PyPI, and scores the metadata of names that do
+exist. Risk signals such as placeholder versions are offset by trust signals
+such as a verified source repository, so that being new alone never flags a
+project. On a benchmark of 24 hallucinated and 40 established names, \tool
+reaches a recall of 0.958 with no false positives, against 0.917 for an
+existence-only check. On the 40 newest PyPI projects, the trust offset cuts the
+flag rate from 39 to 14. On 150 responses of \texttt{gpt-4o-mini}, the first
+version reported 14 names as not found, but most of them were errors of the
+checker itself (missing import aliases, ROS~2 packages, text extraction); after
+fixing them, 2 names remain, and both look like real hallucinations. The main
+lesson is that, for this task, the hard part is not the registry lookup but
+deciding which name the developer will actually install.

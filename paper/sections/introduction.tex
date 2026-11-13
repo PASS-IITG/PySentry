@@ -1,44 +1,98 @@
 \section{Introduction}
 \label{sec:intro}
-%% Paragraph plan (each paragraph = one job; keep to this order):
-%%  P1  Concrete scenario the reader knows: "Suppose you want to ...".
-%%      State what existing tools need or do, with citations.
-%%  P2  The first/known problem and who already works on it (cite).
-%%      End with where they stop: "These tools stop when ...".
-%%  P3  OUR problem, in plain words: "We focus on a second problem that
-%%      starts where they stop: ...". Why it is silent/dangerous.
-%%  P4  A real example with exact numbers, pointing to a figure
-%%      (Figure~\ref{fig:motivating}). Then "This is not a single case." + count.
-%%  P5  Prior work on the closest idea and its precise gap
-%%      ("However, they need ...", "Their method depends on ...").
-%%  P6  "We bring/We present \tool ..." + numbered steps (enumerate), each
-%%      step one sentence, each pointing to its section. Then list outputs.
-%%  P7  First results with numbers, and one lesson learned.
-%%  Contributions (itemize), each item ending in (Section~\ref{...}).
 
-\todo{P1: scenario.}
+Suppose you ask a chat assistant for a script that reads a CAN bus or pivots a
+spreadsheet. It answers with code and a line such as
+\texttt{pip install pandas-easy-pivot}. You paste the line into a terminal.
+\texttt{pip} downloads whatever project carries that name on PyPI and runs its
+install code on your machine. Nothing in this path asks whether the name is the
+one the assistant should have suggested.
 
-\focus{\textbf{Motivating example.} Give one \emph{real} case (a bug report,
-  a CVE, a failing test, a slow build, a measured number) that shows the
-  problem is real and worth solving. Point to Figure~\ref{fig:motivating},
-  use exact numbers, then add one sentence proving it is not a one-off
-  (``This is not a single case.'' + a count). This is graded: no toy or
-  imaginary example.}
+Large language models (LLMs) often suggest packages that do not exist.
+\citet{spracklen2024package} generated 576{,}000 code samples with 16 models
+in Python and JavaScript and found that, on average, at least 5.2\% of
+suggested packages from commercial models and 21.7\% from open-source models
+were hallucinated, with 205{,}474 unique
+invented names. A 2026 replication on five frontier models still finds 3.6\%
+to 5.0\% of package mentions hallucinated~\cite{churilov2026range}. A
+hallucinated name is harmless while it stays unregistered: \texttt{pip} fails
+with an error. Most advice therefore stops at ``check that the package
+exists''. These checks stop when the registry answers ``found''.
 
-\paragraph{Contributions.}
-\begin{itemize}
-  \item We define \todo{concept} (Section~\ref{sec:problem}).
-  \item We present \tool, which \todo{what} (Section~\ref{sec:approach}).
-  \item We evaluate \tool on \todo{n} \todo{subjects} (Section~\ref{sec:eval}).
-  \item We release the tool and all data (Section~\ref{sec:data}).
-\end{itemize}
+We focus on a second problem that starts where they stop: the name exists, but
+it is not the package the developer needs. Registering a name on PyPI is free
+and instant. An attacker who registers a commonly hallucinated name turns a
+harmless error into code execution (\emph{slopsquatting}). This failure is
+silent: the install succeeds, and an existence check reports the name as
+fine. The same silent failure happens without any attacker, when an import
+name such as \pkg{can} is looked up as is, while the real package is
+published as \pkg{python-can}.
 
 \begin{figure}[t]
 \begin{lstlisting}[numbers=none,escapechar=@]
-// the real code / input that shows the problem, trimmed with ...
+DepScope dataset (snapshot 2026-09-20):  pandas-easy-pivot   label: hallucinated
+PyPI, checked 2026-11-10:                 pandas-easy-pivot   first release 2026-10-22
+  releases: 1     project links: none     age: < 90 days
+Existence-only check:  FOUND             -> "safe to install"   @\textbf{(wrong)}@
+@\tool@:               FOUND_SUSPICIOUS  -> score 3 = new_project + few_releases + no_project_links
 \end{lstlisting}
-\caption{\textcolor{red}{[Motivating example --- graded]} A real case of the
-  problem. \todo{The caption states the lesson, with the exact number, so a
-  reader who reads only captions gets it.}}
+\caption{A real case. \pkg{pandas-easy-pivot} was listed as an LLM-hallucinated
+  name in the DepScope dataset; 32 days after that snapshot, a project with this
+  name appeared on PyPI. An existence-only check now calls it safe. \tool flags
+  it from its metadata. It is not a single case: 2 of the 24 hallucinated names
+  in our benchmark exist on PyPI today.}
 \label{fig:motivating}
 \end{figure}
+
+Figure~\ref{fig:motivating} shows a real case from our benchmark. The DepScope
+dataset~\cite{depscope2026} lists \pkg{pandas-easy-pivot} as a name that LLMs
+invented. Its snapshot is dated 20 September 2026. On 22 October 2026, a
+project with exactly this name made its first release on PyPI. When we checked
+it on 10 November 2026, it had one release and no project links. An
+existence-only check reports it as \st{FOUND}. This is not a single case: 2 of
+the 24 hallucinated names in our benchmark (Section~\ref{sec:subjects}) exist
+on PyPI today, and \citet{lanyado2024diving} showed that an empty package
+uploaded under the hallucinated name \pkg{huggingface-cli} received more than
+30{,}000 downloads in three months.
+
+Prior work measures how often models hallucinate
+names~\cite{spracklen2024package,krishna2025phantoms,churilov2026range}, and
+typosquatting defences compare new names with popular
+ones~\cite{taylor2020spellbound}. However, hallucinated names are usually not
+typos of a popular name (\pkg{pandas-easy-pivot} is a plausible new name, not a
+misspelling), and the measurement studies do not give developers a check to
+run before they install.
+
+We present \tool, a conservative, standard-library-only checker that runs
+before \texttt{pip install}:
+\begin{enumerate}
+  \item It extracts candidate dependencies from a Python file, a requirements
+    file, or a raw LLM response (Section~\ref{sec:step1}).
+  \item It resolves each name to the name it is published under, and separates
+    local modules, the standard library and non-PyPI packages
+    (Section~\ref{sec:step2}).
+  \item It looks each name up on PyPI (Section~\ref{sec:step3}).
+  \item For names that exist, it computes a risk score from metadata, offset by
+    trust signals, and reports one of seven statuses
+    (Section~\ref{sec:step4}).
+\end{enumerate}
+
+On a benchmark of 24 published hallucinated names and 40 established packages,
+\tool flags 23 of the 24 hallucinated names and none of the 40 established ones
+(recall 0.958, false positive rate 0). On the 40 newest PyPI projects, the trust
+offset reduces flags from 39 (risk signals only) to 14. Running \tool on 150
+real responses of \texttt{gpt-4o-mini} taught us the main lesson: most
+``not found'' results of our first version were our own errors in deciding which
+name a developer installs, not hallucinations.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item We state the problem of checking LLM-suggested dependencies when the
+    suggested name may already exist (Section~\ref{sec:problem}).
+  \item We present \tool, which combines name resolution, registry lookup and
+    a trust-offset metadata score (Section~\ref{sec:approach}).
+  \item We evaluate \tool on a labelled benchmark, on the newest PyPI projects
+    and on 150 real LLM responses (Section~\ref{sec:eval}).
+  \item We release the tool, 300 LLM responses from two models, the
+    annotation sheets and all evaluation outputs (Section~\ref{sec:data}).
+\end{itemize}
