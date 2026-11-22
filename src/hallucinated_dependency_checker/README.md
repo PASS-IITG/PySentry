@@ -95,13 +95,55 @@ PyPI lookups are cached with timestamps in `data/cache/` so results are reproduc
 
 The original version is kept in `baseline_v0_1/`. Bug-report outputs are in `reports/before_v0_1/` and `reports/after_v0_2/`, and the PDF is `reports/G4_Bug_Report_and_Improvements.pdf`.
 
+## Registry-wide malware scan (extension, 21–23 Nov 2026)
+
+The instructor asked us to run the tool on **all of PyPI** and report any malicious packages it finds. Metadata alone cannot do that: in a 500-project test, 25% of projects "looked suspicious" by metadata, and almost all of them were abandoned hobby projects. So we added a static **code** scanner and run a funnel:
+
+| Stage | Script | What it does |
+|---|---|---|
+| 0 | `pypi_sweep.py index` | Full project list from the PyPI Simple API (945,938 names on 21 Nov 2026) |
+| 1–2 | `pypi_sweep.py run` | JSON metadata of **every** project, scored with the v0.3.1 rules; resumable |
+| screen | `name_screen.py` | Candidates: typosquats of the top 5,000 projects, projects < 30 days old, recent metadata-suspicious projects, names in Datadog's malware manifest, registered benchmark hallucinations |
+| 3 | `code_scan.py` | Downloads the latest release **into memory** and statically scans its code |
+| review | `triage.py` | Ranked review sheet with Inspector links + draft report text; `report_log.csv` |
+| eval | `eval_scanner.py` | Scanner catch rate on 2,532 known-malicious PyPI samples and false-alarm rate on the 1,000 most popular projects |
+
+```bash
+python pypi_sweep.py index && python pypi_sweep.py run      # ~5 h, Ctrl+C safe, rerun to resume
+python name_screen.py                                          # -> data/sweep/candidates.jsonl
+python code_scan.py --candidates data/sweep/candidates.jsonl   # -> data/sweep/scan.jsonl
+python triage.py                                               # -> reports/registry_scan/review_sheet.csv
+python eval_scanner.py lists && python eval_scanner.py run && python eval_scanner.py metrics
+```
+
+**Safety model of `code_scan.py`** (runs on a normal Windows laptop, no VM): no package is installed, imported or executed; archives are read in memory (`zipfile`/`tarfile` on `BytesIO`) and never extracted to disk; code is only parsed with `ast.parse`; size/member limits stop archive bombs; evidence is stored defanged (`hxxp://`, `[.]`) and truncated, never as a payload. The Datadog samples are encrypted ZIPs that are downloaded and decrypted in memory only.
+
+**Rules** (weights in `RULE_WEIGHTS`): exec of decoded/packed data, download-and-execute, code-running `.pth` files, suspicious install-time shell commands (reverse shells, `curl`/`powershell`/encoded payloads), exfiltration endpoints (webhooks, tunnels, OAST, raw public IPs), persistence, credential-file access, packed payloads, install-command overrides, network access from `setup.py`, host-info beacons. A finding counts fully in `setup.py`/`.pth`, 0.8 in `__init__.py`, 0.6 in other modules and 0.2 in tests/examples/docs. Score ≥ 7 → `LIKELY_MALICIOUS`, ≥ 3 → `REVIEW`.
+
+**Evaluation protocol.** Rules were tuned only on the *dev* split (malware discovered before 2025; odd-ranked popular projects). The *test* split (malware discovered 2025–2026; even-ranked popular projects) was not used for tuning. The results of every scanner version are kept in `data/scan_eval/v0_1/`, `v0_2/` and the top level (current).
+
+Each cell shows flagged LIKELY_MALICIOUS / flagged REVIEW or higher. The test-split rows are the honest numbers. The scanner was frozen at v0.3 before the registry scan.
+
+| Version | Dev malware (n=1,960) | Dev popular (n=486) | **Test malware (n=562)** | **Test popular (n=489)** |
+|---|---|---|---|---|
+| v0.1 | 50.1% / 72.9% | 2.1% / 13.2% | 34.9% / 61.4% | 3.1% / 12.3% |
+| v0.2 | 53.4% / 79.6% | 0.4% / 4.1% | 34.5% / 62.8% | 1.0% / 4.1% |
+| v0.3 | 53.4% / 82.6% | 0.4% / 4.1% | 34.5% / 62.8% | 1.0% / 4.1% |
+
+- **Detection gap:** the drop from dev to test (about 80% to about 63% REVIEW+) shows that newer malware evades rules written for older samples.
+- **Effect of v0.3:** the huge-line packer rule helped only on dev.
+- **False alarms:** the roughly 4% rate on popular projects is why every flag goes to manual review before anything is reported.
+
+**Reporting.** Every flagged package is read by a person in PyPI Inspector before anything is reported. Confirmed packages are reported with pypi.org's "Report project as malware" and logged in `reports/registry_scan/report_log.csv`. Packages are not named publicly before PyPI has acted on them.
+
 ## Limitations
 
 - **The risk and trust signals are heuristics.** An attacker who publishes a real-looking repository with a README defeats them. A legitimate project whose repository is private is reported as `repo_link_broken`.
 - **A name can exist, be legitimate and still be the wrong package** (e.g. `fastapi-turbo`). Metadata cannot detect this.
 - **Small reference lists.** The alias, namespace and suggestion lists are curated and incomplete.
 - **Extraction from LLM responses is heuristic.** It handles common Markdown answer formats.
-- **Scope.** The tool covers PyPI only and does not inspect package code.
+- **Scope.** The tool covers PyPI only. The checker itself does not inspect code; `code_scan.py` does, but only statically (it cannot see behaviour that is decided at run time, e.g. a payload fetched later from a server).
+- **Registry scan coverage.** Metadata covers every project, but code is scanned only for screened candidates and only the latest release (≤ 25 MB). The malware ground truth (Datadog) was itself found mostly by GuardDog's rules, so catch rates on it may be optimistic for rule-based scanners like ours.
 
 **Safety note:** Never install packages just because this prototype finds them. A `FOUND` result only confirms a project with that name is listed on public PyPI.
 
@@ -111,9 +153,10 @@ The original version is kept in `baseline_v0_1/`. Bug-report outputs are in `rep
 python -m unittest discover -s tests -v
 ```
 
-43 tests with mocked PyPI responses:
+66 tests with mocked PyPI responses:
 - `tests/test_detector.py`: the checker, including the bug regression tests (which fail on `baseline_v0_1`) and the new-but-legitimate scoring tests.
 - `tests/test_pipeline.py`: response extraction, collection, annotation agreement and the evaluation metrics.
+- `tests/test_registry_scan.py`: the sweep (resume, retry), the name screen (typosquat edit distance) and the code scanner (inert malicious-looking fixtures in in-memory archives).
 
 ## Demo (requires internet)
 

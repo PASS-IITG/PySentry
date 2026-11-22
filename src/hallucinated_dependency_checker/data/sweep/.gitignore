@@ -1,0 +1,4 @@
+# Large sweep outputs (hundreds of MB) are not committed; summaries are.
+index.json
+records.jsonl
+*.jsonl
