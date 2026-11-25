@@ -85,6 +85,13 @@ real responses of \texttt{gpt-4o-mini} taught us the main lesson: most
 ``not found'' results of our first version were our own errors in deciding which
 name a developer installs, not hallucinations.
 
+The metadata score is also useful outside a single response. We ran it on all
+945{,}938 projects on PyPI, scanned the code of 46{,}615 selected projects
+without running it, read 222 flagged packages, and reported 3 as malware. PyPI
+removed one of them, \pkg{StatKitLite}, a ``statistics'' library that sends the
+user and host name to an outside server when it is imported. It had been live
+for at least 82 days, and the metadata score of 	ool is what selected it.
+
 \paragraph{Contributions.}
 \begin{itemize}
   \item We state the problem of checking LLM-suggested dependencies when the
@@ -93,6 +100,8 @@ name a developer installs, not hallucinations.
     a trust-offset metadata score (Section~\ref{sec:approach}).
   \item We evaluate \tool on a labelled benchmark, on the newest PyPI projects
     and on 150 real LLM responses (Section~\ref{sec:eval}).
+  \item We scan all of PyPI with the metadata score and a static code scanner,
+    and report malware that PyPI then removed (Section~\ref{sec:rq5}).
   \item We release the tool, 300 LLM responses from two models, the
     annotation sheets and all evaluation outputs (Section~\ref{sec:data}).
 \end{itemize}

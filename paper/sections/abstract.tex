@@ -15,6 +15,9 @@ existence-only check. On the 40 newest PyPI projects, the trust offset cuts the
 flag rate from 39 to 14. On 150 responses of \texttt{gpt-4o-mini}, the first
 version reported 14 names as not found, but most of them were errors of the
 checker itself (missing import aliases, ROS~2 packages, text extraction); after
-fixing them, 2 names remain, and both look like real hallucinations. The main
+fixing them, 2 names remain, and both look like real hallucinations. We also
+ran the metadata score on all 945{,}938 PyPI projects and statically scanned the
+code of 46{,}615 selected projects; of 3 packages we reported as malware, PyPI
+has removed 1, a library that leaks the user and host name on import. The main
 lesson is that, for this task, the hard part is not the registry lookup but
 deciding which name the developer will actually install.

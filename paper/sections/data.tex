@@ -8,17 +8,28 @@ annotation sheets and guide, the benchmark with its sources and licence
 evaluation output used in this paper under \texttt{reports/eval/}. The frozen v0.3
 code is in \texttt{baseline\_v0\_3/}. The headline benchmark result is reproduced
 with \texttt{python evaluate.py benchmark}. The inputs and timings of
-\rqref{4} are in \texttt{paper/data/}.
+\rqref{4} are in \texttt{paper/data/}. For \rqref{5}, the scanner metrics are
+in \texttt{data/scan\_eval/}. The raw sweep (about 946{,}000 metadata records) is
+not in the repository because of its size; \texttt{pypi\_sweep.py},
+\texttt{name\_screen.py} and \texttt{code\_scan.py} rebuild it, although PyPI will
+have changed. We do not publish the list of flagged packages, because most of
+them are harmless and some reported ones are not yet removed.
 
 \section*{Upstream Bug Reports}
-We filed no bug reports, pull requests or patches upstream. The three bugs
-described in Section~\ref{sec:impl} are bugs in our own tool; they were fixed in
-the repository and are covered by regression tests.
+We filed no bug reports, pull requests or patches to other projects' code. The
+three bugs described in Section~\ref{sec:impl} are bugs in our own tool; they
+were fixed in the repository and are covered by regression tests. We reported 3
+packages to PyPI as malware through its ``Report project as malware'' form
+(Section~\ref{sec:rq5}). State on 2026-11-25: \pkg{StatKitLite} removed by PyPI;
+the other two still under review.
 
 \section*{Use of Generative AI}
 The OpenAI models \texttt{gpt-4o-mini} and \texttt{gpt-5.4-mini} were used
 through the official OpenAI API to generate the 300 LLM responses studied in
-this paper (Section~\ref{sec:subjects}). They are subjects of the study. The
+this paper (Section~\ref{sec:subjects}). They are subjects of the study. In
+the registry scan (Section~\ref{sec:rq5}), an LLM coding assistant helped with
+the first reading of the code of 222 flagged packages; the authors checked
+every package they reported. The
 authors checked every statement, every citation and every number. All numbers
 reported here were produced by running the tool and scripts in the repository.
 
@@ -27,7 +38,8 @@ reported here were produced by running the tool and scripts in the repository.
 \textbf{Abhideep Bishui:} Designed and implemented the checker (name
 extraction, name resolution, PyPI lookup and the trust-offset risk score),
 fixed the three bugs found in it, and wrote its tests. Collected the LLM
-responses, built the benchmark, ran the evaluation and wrote the paper.
+responses, built the benchmark, ran the evaluation, ran the registry-wide
+malware scan and reported the malicious packages to PyPI, and wrote the paper.
 \emph{Signed: Abhideep Bishui}
 
 \textbf{Dibya Pratim Kashyap:} Reviewed the related work and the published

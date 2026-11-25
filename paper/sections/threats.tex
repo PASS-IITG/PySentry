@@ -18,6 +18,12 @@ data we evaluate it on.
     without the checker's output, and we will report Cohen's $\kappa$.
   \item Benchmark labels from DepScope are never used as a signal inside \tool,
     which would make the evaluation circular.
+  \item In the registry scan (\rqref{5}), the first reading of the 222 flagged
+    packages was done with the help of an LLM coding assistant, which read the
+    code as text and wrote a reason for each verdict. We checked each reported
+    package in PyPI Inspector ourselves before reporting it. A harmless package
+    could still have been judged malicious, or the reverse; the PyPI removal
+    confirms one of our three reports.
 \end{itemize}
 
 \paragraph{External threats.} The results may not hold beyond our subjects.
@@ -32,6 +38,10 @@ data we evaluate it on.
     after our run. We record the run date and cache the responses so that the
     numbers can be reproduced from the cache. The three timing runs on
     2026-11-13 gave the same status for all 64 names.
+  \item The registry scan is one snapshot (2026-11-21). We read only 222 of the
+    878 flagged packages and none of the 45{,}108 rated \st{CLEAN}, so we do not
+    know how much malware the scan missed. PyPI removes much malware soon after
+    upload, so few live cases are expected on any one day.
   \item We studied only Python and PyPI.
 \end{itemize}
 

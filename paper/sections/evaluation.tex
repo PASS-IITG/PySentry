@@ -1,7 +1,7 @@
 \section{Evaluation}
 \label{sec:eval}
 
-We ask four questions.
+We ask five questions.
 \begin{itemize}
   \item[\rqref{1}] Does \tool separate published hallucinated names from
     established packages, and does it beat an existence-only check?
@@ -10,6 +10,8 @@ We ask four questions.
   \item[\rqref{3}] What does \tool report on real LLM responses, and how often
     is a ``not found'' an error of the checker rather than a hallucination?
   \item[\rqref{4}] How long does a check take?
+  \item[\rqref{5}] Can the metadata score of \tool, followed by a static scan of
+    the package code, find malicious packages that are live on PyPI?
 \end{itemize}
 
 \subsection{Subjects}
@@ -230,4 +232,119 @@ than 5 packages (388 rows in 150 responses), so a check takes a few seconds.
 \label{obs:rq4}
 \tool needs about 0.6\,s per name on a home connection; a typical response is
 checked in a few seconds.
+\end{observation}
+
+\subsection{\rqref{5}: Scanning All of PyPI}
+\label{sec:rq5}
+
+\rqref{1} to \rqref{4} check names that an LLM suggested. Here we turn the
+question around: we run the metadata score of \tool on every project on PyPI,
+scan the code of the projects it and three simpler rules select, and report
+what we confirm as malicious to PyPI.
+
+\paragraph{Method.} The scan has four stages.
+\begin{enumerate}
+  \item \textbf{Metadata sweep.} On 2026-11-21 we read the full PyPI project
+    index (945{,}938 projects) and fetched the JSON metadata of every project.
+    918{,}761 returned metadata, 27{,}170 returned 404, and 7 still failed after
+    retries. Every project with metadata got the v0.3.1 status and risk score of
+    Step~4.
+  \item \textbf{Name screen.} A project became a \emph{candidate} for any of five
+    reasons: its first release was less than 30 days old (26{,}670 projects);
+    \tool rated it \st{FOUND\_SUSPICIOUS} and its first release was less than
+    180 days old (17{,}247); its name is one edit away from one of the 5{,}000
+    most downloaded projects~\cite{toppypi} (8{,}402); its name is in the
+    Datadog malicious package dataset~\cite{datadogmalware} and is live again
+    (36); or it is a hallucinated benchmark name that is now registered (2). A
+    project can have several reasons. This gave 46{,}615 candidates.
+  \item \textbf{Static code scan.} For each candidate, a new module
+    (\texttt{code\_scan.py}) downloads the newest release file into memory and
+    parses its Python code. It never installs, imports or runs the package. 16
+    weighted rules look for behaviour such as shell commands run at install
+    time, \texttt{exec} of decoded data, and code that collects the user and
+    host name and uses the network. A finding counts more in code that runs at
+    install or import time than in tests. A package with a total weight of at
+    least 7 is \st{LIKELY\_MALICIOUS}; at least 3 is \st{REVIEW}.
+  \item \textbf{Review and report.} We read the code of flagged packages in PyPI
+    Inspector~\cite{pypiinspector} and reported the packages we judged malicious
+    with PyPI's ``Report project as malware'' form.
+\end{enumerate}
+
+\paragraph{Scanner check before the run.} We tested the scanner on the Datadog
+dataset before the registry run. Malware found before 2025 and odd-ranked
+popular projects were used to tune the rules. On the held-out split, 562 malware
+samples found in 2025 and 2026 and 489 even-ranked popular projects, the scanner
+rated 34.5\% of the malware and 1.0\% of the popular projects
+\st{LIKELY\_MALICIOUS}, and 62.8\% and 4.1\% at least \st{REVIEW}. We froze
+the scanner after this test.
+
+\begin{table}[t]
+  \caption{The registry scan, stage by stage (2026-11-21 to 2026-11-25). Each
+    row is a subset of the row above it. \emph{Read by hand}: flagged packages
+    whose code we read; we did not read all 878.}
+  \label{tab:registry}
+  \footnotesize
+  \begin{tabular}{lr}
+    \toprule
+    Stage & Projects \\
+    \midrule
+    PyPI index & 945{,}938 \\
+    Candidates after the name screen & 46{,}615 \\
+    Flagged by the code scan (124 \st{LIKELY\_MALICIOUS}, 754 \st{REVIEW}) & 878 \\
+    Read by hand (93 \st{LIKELY\_MALICIOUS}, 129 \st{REVIEW}) & 222 \\
+    Judged malicious and reported to PyPI & 3 \\
+    Removed by PyPI by 2026-11-25 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:registry} shows the funnel. Of the 46{,}615
+candidates, the code scan rated 45{,}108 \st{CLEAN}, 754 \st{REVIEW} and 124
+\st{LIKELY\_MALICIOUS}; 629 could not be scanned, because the newest release had
+no file the scanner could read. We read the code of 222 flagged packages: the
+\st{LIKELY\_MALICIOUS} packages without an obvious harmless explanation, and
+small \st{REVIEW} packages whose findings looked like a beacon. 212 were
+harmless. The largest groups were security and audit tools, which contain the
+very patterns the rules look for; Telegram bots; projects that bundle a copy of
+\texttt{setuptools} with its start-up \texttt{.pth} file; and a scanner bug that
+treated a nested \texttt{setup.py} as install-time code. 7 we could not judge
+from the code alone (for example, a project that ships an opaque Windows
+executable), and we did not report them. 3 we judged malicious and reported.
+
+\begin{figure}[t]
+\begin{lstlisting}[numbers=none,escapechar=@]
+StatKitLite 1.0.0   summary: "Lightweight statistics utilities"
+  first release 2026-08-31, 1 release, no author, no project links
+@\tool@ metadata:  FOUND_SUSPICIOUS, score 4 = new_project + few_releases
+                  + missing_description + no_project_links
+code scan:        LIKELY_MALICIOUS, score 8.0
+  statkitlite/__init__.py:17 (runs on import), shown defanged:
+    socket.gethostbyname(_u + "." + _h + ".<id>.oast[.]fun")
+  _u, _h come from getpass.getuser(), platform.node(), socket.gethostname()
+Reported to PyPI; removed by 2026-11-25 (JSON API and simple index: 404).
+\end{lstlisting}
+\caption{The malicious package that PyPI removed after our report. It entered
+  the code scan only because of the metadata score of \tool: it is not a
+  typosquat, not a known malware name and not a hallucinated name.}
+\label{fig:statkitlite}
+\end{figure}
+
+\paragraph{A removed package.} Figure~\ref{fig:statkitlite} shows
+\pkg{StatKitLite}. It presents itself as a statistics library. When it is
+imported, it reads the user name and the host name and sends them out as part of
+a DNS lookup to an out-of-band interaction server (\texttt{oast.fun}). Nothing in
+its description mentions this. It had been on PyPI for at least 82 days
+(2026-08-31 to our scan on 2026-11-21). On 2026-11-22 all 878 flagged packages,
+including this one, were still live. After our report, the PyPI security team
+informed us that the project had been removed; on 2026-11-25 both the JSON API
+and the simple index, which \texttt{pip} uses, return 404 for it. The other two
+reported packages, an obfuscated payload that sends user and host data to a web
+endpoint and an install-time code-execution probe, were still live on
+2026-11-25. We do not name them until PyPI has acted.
+
+\begin{observation}
+\label{obs:rq5}
+One run over all 945{,}938 PyPI projects led to one malicious package that PyPI
+removed after our report, and it was selected by the metadata score of \tool.
+The flags are noisy: of the 222 flagged packages we read, 3 were malicious.
 \end{observation}

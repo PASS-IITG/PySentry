@@ -13,4 +13,6 @@ signals with trust signals. On the benchmark, \tool reaches recall 0.958 against
 packages. On the 40 newest PyPI projects, the trust offset reduces flags from 39
 to 14. On 150 \texttt{gpt-4o-mini} responses, 12 of the 14 names our first
 version reported as not found were errors in name resolution; after fixing them,
-2 names remain, and both look like real hallucinations.
+2 names remain, and both look like real hallucinations. Run over all
+945{,}938 PyPI projects and followed by a static code scan, the metadata score
+selected a malicious package that PyPI removed after our report.

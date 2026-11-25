@@ -32,5 +32,6 @@ name similarity only as a hint for review.
 packages in npm, PyPI and RubyGems, and \citet{ladisa2022taxonomy} build a
 taxonomy of attacks on open-source supply chains, including name squatting. These
 works describe the attack space and defences in general. We focus on one entry
-point that LLMs create, and we use registry metadata, not package contents, to
-decide.
+point that LLMs create. The install-time check uses registry metadata only; the
+registry scan (Section~\ref{sec:rq5}) adds a static scan of package contents,
+which we tested on the malware collected by Datadog~\cite{datadogmalware}.

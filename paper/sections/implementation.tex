@@ -9,6 +9,15 @@ lines), response extraction (\texttt{llm\_extract.py}, 284), response collection
 official \texttt{openai} SDK; the checker itself needs no third-party package.
 There are 49 offline unit tests (552 lines) that mock the network; all pass.
 
+\paragraph{Registry scan.} Five more modules (1{,}484 lines) run the scan of
+Section~\ref{sec:rq5}: the metadata sweep (\texttt{pypi\_sweep.py}, 237 lines),
+the name screen (\texttt{name\_screen.py}, 181), the static code scanner
+(\texttt{code\_scan.py}, 721) and its evaluation on the Datadog dataset
+(\texttt{eval\_scanner.py}, 196), plus a script that builds the review sheet
+(\texttt{triage.py}, 149). The scanner reads release files in memory and only
+parses the code; nothing is written to disk or run. 17 more offline tests cover
+these modules, so the repository has 66 tests; all pass.
+
 \paragraph{Bugs we found in our own tool.} Three bugs in v0.2 made the checker
 report wrong results, and each now has a regression test: (i)~a requirements
 file saved with a UTF-8 byte order mark turned the first name into an invalid
