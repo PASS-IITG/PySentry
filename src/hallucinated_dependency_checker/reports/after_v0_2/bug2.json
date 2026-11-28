@@ -1,0 +1,16 @@
+[
+  {
+    "requested_name": "requests",
+    "normalized_name": "requests",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python HTTP for Humans.",
+    "version": "2.34.2",
+    "checked_at_utc": "2026-11-10T06:25:04+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "2011-02-14T08:49:42+00:00",
+    "release_count": 160,
+    "import_name": ""
+  }
+]

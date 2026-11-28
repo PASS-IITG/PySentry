@@ -1,0 +1,20 @@
+
+G4 package check v0.2: examples\risk_demo_requirements.txt
+========================================================================
+[FOUND           ] C
+  A public PyPI project with this name was found.
+  Latest listed version: 0.1.0
+[FOUND_SUSPICIOUS] https
+  Listed on PyPI, but 6 risk signals suggest a placeholder or squatted project; review before installing.
+  Latest listed version: 0.0
+  Risk signals: no_uploaded_files, few_releases(0), placeholder_version(0.0), empty_summary, missing_description, no_project_links
+[FOUND           ] Pillow
+  A public PyPI project with this name was found.
+  Latest listed version: 13.0.0
+[FOUND           ] requests
+  A public PyPI project with this name was found.
+  Latest listed version: 2.34.2
+
+Note: NOT_FOUND means not found on public PyPI at lookup time. It does not prove a package was hallucinated or malicious.
+Note: FOUND only means a project with that name exists; FOUND_SUSPICIOUS flags placeholder-like metadata. No packages are installed.
+

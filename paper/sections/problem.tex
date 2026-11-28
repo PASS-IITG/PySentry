@@ -1,11 +1,43 @@
 \section{Problem Statement}
 \label{sec:problem}
-%% "We now state the problem precisely." Define every set/symbol (macros in
-%% macros.tex). \paragraph{Goal.} with the formula. Say why it is hard
-%% (cite the known complexity result). End with a question-paragraph that
-%% answers the obvious objection: \paragraph{Why not ...?}
-\todo{Definitions.}
 
-\paragraph{Goal.} \todo{Formula and the one or two things we look for.}
+We now state the problem precisely. The input is an artefact $A$ that a
+developer is about to act on: a Python source file, a requirements file, or the
+raw text of an LLM response. Let $N(A)$ be the set of dependency names that
+appear in $A$, after mapping each import name to its distribution name. For each
+$n \in N(A)$, the developer will run \texttt{pip install}~$n$ or an equivalent.
 
-\paragraph{Why not \todo{the obvious alternative}?} \todo{Answer.}
+Each name falls into exactly one ground-truth class:
+\begin{description}
+  \item[Legitimate.] $n$ is the established package that provides what $A$
+    uses.
+  \item[Hallucinated, unregistered.] $n$ is invented and PyPI has no project
+    $n$. Installing fails; the risk is future registration.
+  \item[Hallucinated, registered.] $n$ is invented, but a project $n$ exists
+    now (a squat, a placeholder or an unrelated project). Installing succeeds
+    and runs code the developer did not ask for.
+  \item[Not a PyPI dependency.] $n$ is a local module, part of the standard
+    library, or comes from another ecosystem (for example ROS~2's
+    \pkg{rclpy}).
+\end{description}
+
+\paragraph{Goal.} For each $n \in N(A)$, report a status so that a developer
+reviews every hallucinated name (both registered and unregistered) and is not
+asked to review legitimate names. We measure this as recall on hallucinated
+names and false positive rate (FPR) on legitimate names:
+\begin{equation}
+  \mathit{recall} = \frac{\mathit{TP}}{\mathit{TP}+\mathit{FN}}, \qquad
+  \mathit{FPR} = \frac{\mathit{FP}}{\mathit{FP}+\mathit{TN}},
+  \label{eq:metrics}
+\end{equation}
+where a positive is a name the checker reports as \st{NOT\_FOUND} or
+\st{FOUND\_SUSPICIOUS}.
+
+\paragraph{Why not just block every new project?} Many new projects are genuine.
+A rule based on age alone flags them all and trains developers to ignore the
+warning. Section~\ref{sec:rq2} shows that such a rule flags 39 of the 40 newest
+PyPI projects. We therefore require evidence beyond newness.
+
+\paragraph{Why not ask the LLM to check its own answer?} The model that invented
+the name has no reliable view of the registry at install time, and a
+registered squat looks real from the name alone. \tool asks the registry instead.

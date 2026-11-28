@@ -1,16 +1,37 @@
 \section{Related Work}
 \label{sec:related}
-%% One \paragraph{Topic.} per line of work, closest first ("Closest to us is
-%% the work of ..."). Summarise each work in one sentence with its citation.
-%% END EVERY PARAGRAPH with how we differ: "We share their goal, but ...",
-%% "These methods ..., but only for ... We aim at ...".
-%% Cite own prior work in the third person while anonymous.
-\focus{\textbf{Related work.} Group prior work by topic, closest to your
-  project first. One \texttt{\textbackslash paragraph\{Topic.\}} per line of
-  work, each summarised in one or two sentences with a \emph{verified}
-  citation. \textbf{End every paragraph with how you differ} (``We share
-  their goal, but \ldots''). Do not just list papers --- position yours
-  against them. Fabricated citations are not accepted.}
 
-\paragraph{\todo{Closest topic}.} Closest to us is \todo{}. We share their
-goal, but \todo{difference}.
+\paragraph{Measuring package hallucination.} Closest to us is the work of
+\citet{spracklen2024package}, who generated 576{,}000 code samples with 16 LLMs
+and found 205{,}474 unique hallucinated package names; they also test mitigation
+by changing how the model generates. \citet{churilov2026range} replicates this
+study on five 2026 frontier models with a live check against PyPI and npm, finds
+3.6\% to 5.0\% of package mentions hallucinated, and reports that about 1\% of
+hallucinated names were registered within six months. \citet{krishna2025phantoms}
+measure hallucination rates across models and programming languages. We share
+their goal, but these studies measure the problem at scale; we build a check that
+a developer runs on one response before installing, and we handle the case these
+studies treat as rare but dangerous: a hallucinated name that is already
+registered.
+
+\paragraph{Datasets and demonstrations.} The DepScope dataset~\cite{depscope2026}
+collects hallucinated names observed in practice and from research, and
+\citet{lanyado2024diving} showed that an empty package under a hallucinated name
+received more than 30{,}000 downloads in three months. We use both as the source
+of our benchmark positives and motivating cases, but our contribution is the
+checker and its evaluation, not a new list of names.
+
+\paragraph{Typosquatting defences.} SpellBound~\cite{taylor2020spellbound}
+detects packages whose names are close to popular names, for example by edit
+distance. These methods assume that the malicious name imitates a popular one. We
+aim at hallucinated names, which are often new, plausible names (such as
+\pkg{pandas-easy-pivot}) that no distance rule connects to a target; \tool uses
+name similarity only as a hint for review.
+
+\paragraph{Supply-chain attacks.} \citet{ohm2020backstabber} review real malicious
+packages in npm, PyPI and RubyGems, and \citet{ladisa2022taxonomy} build a
+taxonomy of attacks on open-source supply chains, including name squatting. These
+works describe the attack space and defences in general. We focus on one entry
+point that LLMs create. The install-time check uses registry metadata only; the
+registry scan (Section~\ref{sec:rq5}) adds a static scan of package contents,
+which we tested on the malware collected by Datadog~\cite{datadogmalware}.

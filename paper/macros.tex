@@ -15,7 +15,9 @@
 % Works for any CS-5187 project: a tool, a technique/method, or an empirical
 % study. With no tool (e.g. a study), read \tool as "our study" and reword
 % "We present \tool" -> "We study ...", "\tool records" -> "our method ...".
-\newcommand{\tool}{\textsc{YourTool}\xspace}   % TODO: final name (tool, method, or study)
+\newcommand{\tool}{\textsc{DepCheck}\xspace}   % our checker (src/hallucinated_dependency_checker)
+\newcommand{\st}[1]{\texttt{#1}}               % a checker status, e.g. \st{NOT\_FOUND}
+\newcommand{\pkg}[1]{\texttt{#1}}              % a package or import name
 
 % ---- notation (one macro per symbol; comment says what it means) ----
 % \newcommand{\Seen}[1]{\ensuremath{\mathit{Seen}(#1)}} % example: lines the compiler sees

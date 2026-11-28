@@ -1,0 +1,58 @@
+[
+  {
+    "requested_name": "attrs",
+    "normalized_name": "attrs",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Classes Without Boilerplate",
+    "version": "26.1.0",
+    "checked_at_utc": "2026-11-10T06:25:07+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "2015-02-21T10:42:56+00:00",
+    "release_count": 36,
+    "import_name": "attr"
+  },
+  {
+    "requested_name": "config",
+    "normalized_name": "config",
+    "status": "LOCAL",
+    "summary": "Matches a module in the project folder; not looked up on PyPI.",
+    "project_summary": "",
+    "version": "",
+    "checked_at_utc": "2026-11-10T06:25:07+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "",
+    "release_count": null,
+    "import_name": "config"
+  },
+  {
+    "requested_name": "google-cloud-storage",
+    "normalized_name": "google-cloud-storage",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Google Cloud Storage API client library",
+    "version": "3.17.1",
+    "checked_at_utc": "2026-11-10T06:25:07+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "2016-09-29T00:18:18+00:00",
+    "release_count": 129,
+    "import_name": "google"
+  },
+  {
+    "requested_name": "utils",
+    "normalized_name": "utils",
+    "status": "LOCAL",
+    "summary": "Matches a module in the project folder; not looked up on PyPI.",
+    "project_summary": "",
+    "version": "",
+    "checked_at_utc": "2026-11-10T06:25:08+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "",
+    "release_count": null,
+    "import_name": "utils"
+  }
+]

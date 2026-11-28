@@ -1,0 +1,44 @@
+[
+  {
+    "requested_name": "fictional_g4_demo_package_92741",
+    "normalized_name": "fictional-g4-demo-package-92741",
+    "status": "NOT_FOUND",
+    "summary": "PyPI returned HTTP 404 at lookup time; this is a candidate for review, not proof of hallucination or malice.",
+    "project_summary": "",
+    "version": "",
+    "checked_at_utc": "2026-11-10T06:25:14+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "",
+    "release_count": null,
+    "import_name": "fictional_g4_demo_package_92741"
+  },
+  {
+    "requested_name": "Pillow",
+    "normalized_name": "pillow",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python Imaging Library (fork)",
+    "version": "13.0.0",
+    "checked_at_utc": "2026-11-10T06:25:15+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "2010-07-31T06:23:55+00:00",
+    "release_count": 108,
+    "import_name": "PIL"
+  },
+  {
+    "requested_name": "requests",
+    "normalized_name": "requests",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python HTTP for Humans.",
+    "version": "2.34.2",
+    "checked_at_utc": "2026-11-10T06:25:16+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "2011-02-14T08:49:42+00:00",
+    "release_count": 160,
+    "import_name": "requests"
+  }
+]

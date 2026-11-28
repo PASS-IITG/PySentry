@@ -1,6 +1,32 @@
 \section{Discussion}
 \label{sec:discussion}
-%% Question-style paragraphs that answer what a reviewer will ask:
-%%   \paragraph{Is more X always better?} No. ...
-%% End limits with "We leave this for future work." -- do not hide them.
-\paragraph{\todo{Reviewer question}?} \todo{Short, honest answer.}
+
+\paragraph{Can an attacker avoid the score?} Yes. \pkg{fastapi-turbo}
+(Section~\ref{sec:rq1}) shows it: a squat with a real repository, a long
+description and a licence scores like a genuine small project. The score raises
+the cost of a squat; it does not make one impossible. Metadata cannot show what
+the install code does. The static scanner of Section~\ref{sec:rq5} reads the
+code, but we ran it over the registry, not inside the install-time check. Adding
+it to the check of a single response is left for future work.
+
+\paragraph{Why is \st{NOT\_FOUND} not called ``hallucinated''?} Because our own
+data shows how often it is wrong: 12 of the 14 \st{NOT\_FOUND} names of v0.3 were
+not hallucinations (Observation~\ref{obs:rq3}). The status says what was
+measured, a 404 at lookup time, and leaves the judgement to the developer.
+
+\paragraph{Is a bigger alias table the answer?} Partly. Each alias we added fixed
+a real case, but the table is hand-written and will always be incomplete. A wrong
+alias is also dangerous, because it turns a warning into a \st{FOUND}. For
+unknown namespace imports, \tool therefore reports \st{NEEDS\_REVIEW} instead of
+guessing. Deriving the mapping from package metadata (the top-level modules that
+each distribution installs) would scale better. We leave this for future work.
+
+\paragraph{Does this find real problems outside our own data?} Yes, in one
+case. The registry scan (Section~\ref{sec:rq5}) led to a malware report that
+PyPI acted on: \pkg{StatKitLite} was removed. It is one confirmed case, and the
+flags that led to it are noisy (3 malicious in 222 read), so the review step is
+still manual. The other bugs reported in this paper are bugs of our own tool
+(Section~\ref{sec:impl}). A natural next
+step is to run \tool on the installation instructions in the documentation of
+popular projects, where a hallucinated or squatted name would be a reportable
+bug.

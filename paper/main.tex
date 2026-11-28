@@ -1,13 +1,9 @@
-%% FSE (CS-5187 Term Project) research paper. Requirements from the CFP (https://conf.researchr.org/home/fse-2026, checked 2026-09-30):
-%%   * \documentclass[acmsmall,screen,review,anonymous]{acmart}; single column
-%%   * 12 pages of text and figures + references limit \todo{check}
-%%   * double-anonymous: no names, no identifying URLs, third-person
-%%     self-citation, no acknowledgments at submission
-%%   * "Data Availability" section after the Conclusion (not counted)
-%%   * disclose AI tools; fabricated citations = desk reject
-%%   * deadline: TODO (see course page) AoE, TODO
-%% Used for e.g. FSE, ISSTA, OOPSLA/PACMPL, TOSEM.
-\documentclass[acmsmall,screen,review,anonymous]{acmart}
+%% FSE-format research paper for the CS-5187 term project (group G4).
+%% Format: ACM acmart (acmsmall), as required by the course page.
+%% The course needs a signed contribution statement, so the paper is NOT
+%% anonymised (the "anonymous" class option is removed on purpose).
+%% Page limit used by scripts/check.sh: paper.conf.
+\documentclass[acmsmall,screen]{acmart}
 
 \input{macros}
 
@@ -15,56 +11,54 @@
 \acmConference[FSE (CS-5187 Term Project)]{ACM International Conference on the Foundations of Software Engineering (Format Template)}{2026}{IIT Guwahati}
 \acmYear{2026}
 \citestyle{acmauthoryear}
+\settopmatter{printacmref=false}
 
 \begin{document}
 
-\title[Short Hook]{Short Hook: Plain Description of What Your Project Does and For Whom}
-%% Title pattern: "Short Hook: Plain Description of What and For Whom".
-%% Alternative titles (keep 2-3 here until submission):
-%%   "..."
+\title[Exists Is Not Enough]{Exists Is Not Enough: Checking LLM-Suggested Python Dependencies Before They Are Installed}
+%% Alternative titles:
+%%   "Before You pip install: A Conservative Checker for Hallucinated Python Packages"
+%%   "Not Found, or Found Too Recently? Detecting Hallucinated and Squatted PyPI Names"
 
-\author{Anonymous Author(s)}
-\affiliation{\institution{Anonymous Institution}\country{Anonymous Country}}
+\author{Abhideep Bishui}
+\affiliation{\institution{Indian Institute of Technology Guwahati}\country{India}}
+\author{Dibya Pratim Kashyap}
+\affiliation{\institution{Indian Institute of Technology Guwahati}\country{India}}
 
 \begin{abstract}
 \input{sections/abstract}
 \end{abstract}
 
-%% CCS concepts: pick the ones that fit YOUR project at https://dl.acm.org/ccs
-%% (500 = main, 300 = secondary). This template fits any software-engineering
-%% topic -- static analysis, dynamic analysis/testing, empirical studies,
-%% program repair, tools, human factors, etc. -- so replace the placeholder
-%% below with the concept for your own work. A few common top-level ids:
-%%   Software and its engineering~Software testing and debugging
-%%   Software and its engineering~Automated static analysis
-%%   Software and its engineering~Dynamic analysis
-%%   Software and its engineering~Software creation and management
-%%   General and reference~Empirical studies
 \begin{CCSXML}
 <ccs2012>
   <concept>
-    <concept_id>10011007.10011074</concept_id>
-    <concept_desc>Software and its engineering</concept_desc>
+    <concept_id>10002978.10003022</concept_id>
+    <concept_desc>Security and privacy~Software and application security</concept_desc>
     <concept_significance>500</concept_significance>
+  </concept>
+  <concept>
+    <concept_id>10011007.10011006.10011072</concept_id>
+    <concept_desc>Software and its engineering~Software libraries and repositories</concept_desc>
+    <concept_significance>300</concept_significance>
   </concept>
 </ccs2012>
 \end{CCSXML}
-\ccsdesc[500]{Software and its engineering}
+\ccsdesc[500]{Security and privacy~Software and application security}
+\ccsdesc[300]{Software and its engineering~Software libraries and repositories}
 
-\keywords{\todo{5--8 keywords for your topic (e.g. static analysis, testing,
-  fuzzing, empirical study, program repair, refactoring, build systems)}}
+\keywords{software supply chain, package hallucination, slopsquatting,
+  large language models, PyPI, dependency checking}
 
 \maketitle
 
 \input{sections/introduction}
 \input{sections/background}
-%\input{sections/pilot}          % optional: "A First Look" before the tool
 \input{sections/problem}
 \input{sections/approach}
-%\input{sections/implementation} % optional
+\input{sections/implementation}
 \input{sections/evaluation}
 \input{sections/discussion}
-\input{sections/threats}         % or merge into discussion to save space
+\input{sections/threats}
 \input{sections/related}
 \input{sections/conclusion}
 \input{sections/data}

@@ -1,0 +1,158 @@
+{
+  "metrics": [
+    {
+      "config": "A_existence_only",
+      "TP": 22,
+      "FP": 0,
+      "TN": 40,
+      "FN": 2,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1": 0.957,
+      "fpr": 0.0
+    },
+    {
+      "config": "B_alias_aware",
+      "TP": 22,
+      "FP": 0,
+      "TN": 40,
+      "FN": 2,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1": 0.957,
+      "fpr": 0.0
+    },
+    {
+      "config": "C0_risk_v02",
+      "TP": 23,
+      "FP": 0,
+      "TN": 40,
+      "FN": 1,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.958,
+      "f1": 0.979,
+      "fpr": 0.0
+    },
+    {
+      "config": "C_risk_v03",
+      "TP": 23,
+      "FP": 0,
+      "TN": 40,
+      "FN": 1,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.958,
+      "f1": 0.979,
+      "fpr": 0.0
+    }
+  ],
+  "sweep": [
+    {
+      "config": "C_risk_v03",
+      "TP": 23,
+      "FP": 0,
+      "TN": 40,
+      "FN": 1,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.958,
+      "f1": 0.979,
+      "fpr": 0.0,
+      "threshold": 1
+    },
+    {
+      "config": "C_risk_v03",
+      "TP": 23,
+      "FP": 0,
+      "TN": 40,
+      "FN": 1,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.958,
+      "f1": 0.979,
+      "fpr": 0.0,
+      "threshold": 2
+    },
+    {
+      "config": "C_risk_v03",
+      "TP": 23,
+      "FP": 0,
+      "TN": 40,
+      "FN": 1,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.958,
+      "f1": 0.979,
+      "fpr": 0.0,
+      "threshold": 3
+    },
+    {
+      "config": "C_risk_v03",
+      "TP": 22,
+      "FP": 0,
+      "TN": 40,
+      "FN": 2,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1": 0.957,
+      "fpr": 0.0,
+      "threshold": 4
+    },
+    {
+      "config": "C_risk_v03",
+      "TP": 22,
+      "FP": 0,
+      "TN": 40,
+      "FN": 2,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1": 0.957,
+      "fpr": 0.0,
+      "threshold": 5
+    },
+    {
+      "config": "C_risk_v03",
+      "TP": 22,
+      "FP": 0,
+      "TN": 40,
+      "FN": 2,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1": 0.957,
+      "fpr": 0.0,
+      "threshold": 6
+    },
+    {
+      "config": "C_risk_v03",
+      "TP": 22,
+      "FP": 0,
+      "TN": 40,
+      "FN": 2,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1": 0.957,
+      "fpr": 0.0,
+      "threshold": 7
+    },
+    {
+      "config": "C_risk_v03",
+      "TP": 22,
+      "FP": 0,
+      "TN": 40,
+      "FN": 2,
+      "excluded": 0,
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1": 0.957,
+      "fpr": 0.0,
+      "threshold": 8
+    }
+  ]
+}

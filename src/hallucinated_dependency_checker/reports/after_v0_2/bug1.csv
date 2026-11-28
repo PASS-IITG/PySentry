@@ -1,0 +1,3 @@
+requested_name,import_name,normalized_name,status,summary,project_summary,version,first_release_utc,release_count,risk_signals,checked_at_utc,suggestions
+fictional-g4-demo-package-92741,,fictional-g4-demo-package-92741,NOT_FOUND,"PyPI returned HTTP 404 at lookup time; this is a candidate for review, not proof of hallucination or malice.",,,,,,2026-11-10T06:25:01+00:00,
+requests,,requests,FOUND,A public PyPI project with this name was found.,Python HTTP for Humans.,2.34.2,2011-02-14T08:49:42+00:00,160,,2026-11-10T06:25:01+00:00,

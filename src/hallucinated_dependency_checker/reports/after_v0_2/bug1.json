@@ -1,0 +1,30 @@
+[
+  {
+    "requested_name": "fictional-g4-demo-package-92741",
+    "normalized_name": "fictional-g4-demo-package-92741",
+    "status": "NOT_FOUND",
+    "summary": "PyPI returned HTTP 404 at lookup time; this is a candidate for review, not proof of hallucination or malice.",
+    "project_summary": "",
+    "version": "",
+    "checked_at_utc": "2026-11-10T06:25:01+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "",
+    "release_count": null,
+    "import_name": ""
+  },
+  {
+    "requested_name": "requests",
+    "normalized_name": "requests",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python HTTP for Humans.",
+    "version": "2.34.2",
+    "checked_at_utc": "2026-11-10T06:25:01+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "first_release_utc": "2011-02-14T08:49:42+00:00",
+    "release_count": 160,
+    "import_name": ""
+  }
+]

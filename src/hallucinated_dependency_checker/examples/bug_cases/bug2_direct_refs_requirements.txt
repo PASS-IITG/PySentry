@@ -1,0 +1,6 @@
+# Lines pip installs from URLs / VCS / local files -- not PyPI names
+https://example.com/pkgs/foo-1.0-py3-none-any.whl
+git+https://github.com/org/repo.git
+C:\wheels\bar-1.0.whl
+foo@https://example.com/foo.whl
+requests>=2.0

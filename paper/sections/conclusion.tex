@@ -1,8 +1,18 @@
 \section{Conclusion}
 \label{sec:conclusion}
-%% Two short paragraphs. (1) The problem again in 2-3 sentences with the key
-%% number. (2) "We presented \tool, which ..." + the main results with the
-%% same numbers as the abstract. No new claims, no new numbers, no hype.
-\todo{Problem and key number.}
 
-We presented \tool, which \todo{}.
+LLMs suggest Python packages that do not exist, and anyone can register such a
+name on PyPI. Once a name is registered, the common advice ``check that the
+package exists'' calls it safe: 2 of the 24 published hallucinated names in our
+benchmark exist on PyPI today.
+
+We presented \tool, which resolves the names a developer will install, looks
+them up on PyPI, and scores the metadata of names that exist, offsetting risk
+signals with trust signals. On the benchmark, \tool reaches recall 0.958 against
+0.917 for an existence-only check, with no false positives on 40 established
+packages. On the 40 newest PyPI projects, the trust offset reduces flags from 39
+to 14. On 150 \texttt{gpt-4o-mini} responses, 12 of the 14 names our first
+version reported as not found were errors in name resolution; after fixing them,
+2 names remain, and both look like real hallucinations. Run over all
+945{,}938 PyPI projects and followed by a static code scan, the metadata score
+selected a malicious package that PyPI removed after our report.

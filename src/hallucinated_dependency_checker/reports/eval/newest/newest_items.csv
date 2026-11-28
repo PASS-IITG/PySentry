@@ -1,0 +1,41 @@
+name,status,v02_flag,v03_flag,risk_score,risk,trust,repo
+pyagentprolog,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/binom0x/pyagentprolog
+langchain-agentic-iam,ok,True,True,4,new_project(<90d); few_releases(1); repo_link_broken,,https://github.com/tusharfc/agentic-iam-proxy
+crewai-agentic-iam,ok,True,True,4,new_project(<90d); few_releases(1); repo_link_broken,,https://github.com/tusharfc/agentic-iam-proxy
+nonebot-plugin-animeapi,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/animeapi-ai/nonebot-plugin-animeapi
+gd-crawler-mcp,ok,True,True,4,new_project(<90d); few_releases(1); missing_description; no_project_links,,
+trpc-report-python,ok,True,True,3,new_project(<90d); few_releases(1); no_project_links,,
+toolcall-conformance,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/LeeGyeongPil/toolcall-conformance
+animeapi-sdk,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/animeapi-ai/animeapi-python
+qelib,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/mortenbaiandersen-cpu/qelib-releases
+git-secret-sentinel,ok,True,False,-3,new_project(<90d); few_releases(2),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/tajamul-wani/secret-sentinel
+ace-engine-sdk,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/YuqiPlus/ACEngine-Client
+shikiri-yaku,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/ferrum-code-dev/shikiri-yaku
+svn-mcp,ok,True,True,3,new_project(<90d); few_releases(1); no_project_links,,
+strands-arcmira,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/arcmira/integrations
+shikiru-cli,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/ferrum-code-dev/shikiru
+flyedge,ok,True,True,4,new_project(<90d); few_releases(1); repo_link_broken,,https://github.com/compfly-ai/flyedge
+idp2aws,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/saimoncse19/idp2aws
+stls-mcp,ok,True,True,3,new_project(<90d); few_releases(1); no_project_links,,
+stls-core,ok,True,True,3,new_project(<90d); few_releases(1); no_project_links,,
+stls-a2a,ok,True,True,3,new_project(<90d); few_releases(1); no_project_links,,
+alibabacloud-internetbankopen20240612,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/aliyun/alibabacloud-python-sdk
+vocaloid-integrity-check,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/Vsynth-Tools/vocaloid-integrity-check
+lightkone,ok,True,False,2,new_project(<90d); few_releases(2),,
+repotemplates,ok,True,False,-2,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description,https://github.com/gitronald/repotemplates
+weaver-loom,ok,True,True,3,new_project(<90d); few_releases(1); no_project_links,,
+xork,ok,True,False,1,new_project(<90d); few_releases(1); placeholder_version(0.0.1),source_repo_link; repo_verified,https://github.com/xormania/xorchestrate
+xorchestrate,ok,True,False,1,new_project(<90d); few_releases(1); placeholder_version(0.0.1),source_repo_link; repo_verified,https://github.com/xormania/xorchestrate
+bhasha-kit,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/solodevelopersai/bhasha-kit
+vertical-ai,ok,True,False,2,new_project(<90d); few_releases(1),,
+variable-adding,ok,True,True,3,new_project(<90d); few_releases(2); no_project_links,,
+sd-dougu,ok,True,True,4,new_project(<90d); few_releases(2); missing_description; no_project_links,,
+gpucheck-cli,ok,True,False,-2,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description,https://github.com/narek-keshishyan/gpucheck
+graylog-mcp,ok,True,False,-3,new_project(<90d); few_releases(2),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/ntbang0901/graylog-mcp
+open-google-mcp,ok,False,False,-4,new_project(<90d),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/ceotind/open-google-mcp
+padou,ok,True,False,-3,new_project(<90d); few_releases(2),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/padou-dev/padou
+tddlog,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/Tractables/tddlog
+panka,ok,True,True,5,new_project(<90d); few_releases(1); placeholder_version(0.0.1); no_project_links,,
+dienr,ok,True,False,-3,new_project(<90d); few_releases(1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/adamyhe/dienr
+dewi-lanjar,ok,True,False,-1,new_project(<90d); few_releases(1); placeholder_version(0.0.1),source_repo_link; repo_verified; detailed_description; license_and_classifiers,https://github.com/sandyherho/dewi-lanjar
+ls-logging,ok,True,True,4,new_project(<90d); few_releases(1); missing_description; no_project_links,,

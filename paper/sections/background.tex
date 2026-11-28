@@ -1,8 +1,33 @@
 \section{Background}
 \label{sec:background}
-%% Only what a reader needs for the rest of the paper. One \paragraph{} per
-%% concept. Define each term once with \emph{term} and use it the same way
-%% afterwards (no synonyms). Walk through the motivating example in detail
-%% here if the introduction was brief (label it sec:example).
 
-\paragraph{\todo{Concept}.} \todo{Plain definition, then a small example.}
+\paragraph{Distribution name and import name.} A Python package has a
+\emph{distribution name}, the name used in \texttt{pip install} and on PyPI, and
+one or more \emph{import names}, used in \texttt{import} statements. The two
+often differ: \texttt{import cv2} needs \pkg{opencv-python}, \texttt{import can}
+needs \pkg{python-can}, and \texttt{import google.cloud.storage} needs
+\pkg{google-cloud-storage}. A checker that looks up import names as if they were
+distribution names reports wrong results in both directions.
+
+\paragraph{Package hallucination.} A \emph{hallucinated package} is a
+dependency name that an LLM suggests although no package with this name and the
+intended purpose exists. We count it as hallucinated even if someone registers
+the name later; that later registration is exactly the attack we care about.
+
+\paragraph{Slopsquatting.} \emph{Slopsquatting} is the registration of a
+hallucinated name on a public registry so that developers who follow the LLM
+install the attacker's code. It is a form of name squatting, one of the attack
+vectors on open-source supply chains described by \citet{ladisa2022taxonomy}
+and \citet{ohm2020backstabber}. Unlike typosquatting, the squatted name does not
+need to look like a popular name.
+
+\paragraph{PyPI metadata.} The PyPI JSON API~\cite{pypijson} returns, for an
+existing project, its releases with upload times and files, a summary, a long
+description, classifiers, a licence field and project URLs. It returns HTTP 404
+for a name that is not registered. \tool uses only this public API and,
+optionally, one request to the linked source repository.
+
+\paragraph{PyPI's own defences.} PyPI handles malware reports, can quarantine
+projects, and keeps a list of prohibited names. These defences act after a
+package has been uploaded and reported. They do not tell a developer, at install
+time, that a name came from an LLM and was registered last month.

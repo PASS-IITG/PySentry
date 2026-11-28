@@ -1,0 +1,36 @@
+[
+  {
+    "requested_name": "fictional_g4_demo_package_92741",
+    "normalized_name": "fictional-g4-demo-package-92741",
+    "status": "NOT_FOUND",
+    "summary": "PyPI returned HTTP 404 at lookup time; this is a candidate for review, not proof of hallucination or malice.",
+    "project_summary": "",
+    "version": "",
+    "checked_at_utc": "2026-11-10T06:25:12+00:00",
+    "suggestions": [
+      "cryptography",
+      "sqlalchemy",
+      "opencv-python"
+    ]
+  },
+  {
+    "requested_name": "Pillow",
+    "normalized_name": "pillow",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python Imaging Library (fork)",
+    "version": "13.0.0",
+    "checked_at_utc": "2026-11-10T06:25:13+00:00",
+    "suggestions": null
+  },
+  {
+    "requested_name": "requests",
+    "normalized_name": "requests",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python HTTP for Humans.",
+    "version": "2.34.2",
+    "checked_at_utc": "2026-11-10T06:25:14+00:00",
+    "suggestions": null
+  }
+]

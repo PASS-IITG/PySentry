@@ -1,0 +1,42 @@
+[
+  {
+    "requested_name": "attr",
+    "normalized_name": "attr",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Simple decorator to set attributes of target function or class in a DRY way.",
+    "version": "0.3.2",
+    "checked_at_utc": "2026-11-10T06:25:05+00:00",
+    "suggestions": null
+  },
+  {
+    "requested_name": "config",
+    "normalized_name": "config",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "A hierarchical, easy-to-use, powerful configuration module for Python",
+    "version": "0.5.1",
+    "checked_at_utc": "2026-11-10T06:25:05+00:00",
+    "suggestions": null
+  },
+  {
+    "requested_name": "google",
+    "normalized_name": "google",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python bindings to the Google search engine.",
+    "version": "3.0.0",
+    "checked_at_utc": "2026-11-10T06:25:06+00:00",
+    "suggestions": null
+  },
+  {
+    "requested_name": "utils",
+    "normalized_name": "utils",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "A grab-bag of utility functions and objects",
+    "version": "1.0.2",
+    "checked_at_utc": "2026-11-10T06:25:06+00:00",
+    "suggestions": null
+  }
+]

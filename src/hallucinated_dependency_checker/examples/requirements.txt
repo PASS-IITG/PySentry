@@ -1,0 +1,4 @@
+# Illustrative demo dependencies only; do not pip install this list.
+requests>=2.0
+Pillow
+fictional-g4-demo-package-92741

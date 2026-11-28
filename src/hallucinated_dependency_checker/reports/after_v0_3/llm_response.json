@@ -1,0 +1,103 @@
+[
+  {
+    "requested_name": "helpers",
+    "normalized_name": "helpers",
+    "status": "LOCAL",
+    "summary": "Matches a module in the project (or in the same LLM response); not looked up on PyPI.",
+    "project_summary": "",
+    "version": "",
+    "checked_at_utc": "2026-11-10T07:17:24+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "trust_signals": [],
+    "risk_score": null,
+    "first_release_utc": "",
+    "release_count": null,
+    "repo_url": "",
+    "import_name": "helpers"
+  },
+  {
+    "requested_name": "matplotlib",
+    "normalized_name": "matplotlib",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Python plotting package",
+    "version": "3.11.2",
+    "checked_at_utc": "2026-11-10T07:17:24+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "trust_signals": [
+      "source_repo_link",
+      "detailed_description",
+      "license_and_classifiers"
+    ],
+    "risk_score": -4,
+    "first_release_utc": "2006-01-09T14:02:01+00:00",
+    "release_count": 115,
+    "repo_url": "https://github.com/matplotlib/matplotlib",
+    "import_name": "matplotlib"
+  },
+  {
+    "requested_name": "pandas",
+    "normalized_name": "pandas",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "Powerful data structures for data analysis, time series, and statistics",
+    "version": "3.1.1",
+    "checked_at_utc": "2026-11-10T07:17:26+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "trust_signals": [
+      "source_repo_link",
+      "detailed_description",
+      "license_and_classifiers"
+    ],
+    "risk_score": -4,
+    "first_release_utc": "2009-12-25T23:58:31+00:00",
+    "release_count": 121,
+    "repo_url": "https://github.com/pandas-dev/pandas",
+    "import_name": "pandas"
+  },
+  {
+    "requested_name": "pandas-easy-pivot",
+    "normalized_name": "pandas-easy-pivot",
+    "status": "FOUND_SUSPICIOUS",
+    "summary": "Listed on PyPI, but metadata looks like a placeholder or squatted project (risk score 3); review before installing.",
+    "project_summary": "Pivot tables with the defaults people actually want: flat columns, clean totals, percentages, top-N grouping, and datetime periods in one call.",
+    "version": "0.1.0",
+    "checked_at_utc": "2026-11-10T07:17:27+00:00",
+    "suggestions": [],
+    "risk_signals": [
+      "new_project(<90d)",
+      "few_releases(1)",
+      "no_project_links"
+    ],
+    "trust_signals": [],
+    "risk_score": 3,
+    "first_release_utc": "2026-10-22T22:11:35+00:00",
+    "release_count": 1,
+    "repo_url": "",
+    "import_name": "pandas_easy_pivot"
+  },
+  {
+    "requested_name": "PyYAML",
+    "normalized_name": "pyyaml",
+    "status": "FOUND",
+    "summary": "A public PyPI project with this name was found.",
+    "project_summary": "YAML parser and emitter for Python",
+    "version": "6.0.3",
+    "checked_at_utc": "2026-11-10T07:17:27+00:00",
+    "suggestions": [],
+    "risk_signals": [],
+    "trust_signals": [
+      "source_repo_link",
+      "detailed_description",
+      "license_and_classifiers"
+    ],
+    "risk_score": -4,
+    "first_release_utc": "2011-07-01T22:59:26+00:00",
+    "release_count": 31,
+    "repo_url": "https://github.com/yaml/pyyaml",
+    "import_name": "yaml"
+  }
+]

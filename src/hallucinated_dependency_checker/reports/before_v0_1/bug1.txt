@@ -1,0 +1,10 @@
+
+G4 package check: examples\bug_cases\bug1_bom_requirements.txt
+========================================================================
+[NOT_FOUND   ] fictional-g4-demo-package-92741
+  PyPI returned HTTP 404 at lookup time; this is a candidate for review, not proof of hallucination or malice.
+  Similar names to review (not proof): cryptography, sqlalchemy, opencv-python
+
+Note: NOT_FOUND means not found on public PyPI at lookup time. It does not prove a package was hallucinated or malicious.
+Note: import-name/distribution-name mapping is incomplete in this prototype. No packages are installed.
+

@@ -1,0 +1,140 @@
+{
+  "dev": {
+    "malicious": {
+      "n": 1960,
+      "scan_errors": 5,
+      "verdicts": {
+        "LIKELY_MALICIOUS": 1046,
+        "CLEAN": 342,
+        "REVIEW": 572
+      },
+      "rate_likely": 0.534,
+      "rate_review_or_likely": 0.826
+    },
+    "benign": {
+      "n": 486,
+      "scan_errors": 14,
+      "verdicts": {
+        "CLEAN": 466,
+        "REVIEW": 18,
+        "LIKELY_MALICIOUS": 2
+      },
+      "rate_likely": 0.004,
+      "rate_review_or_likely": 0.041
+    }
+  },
+  "test": {
+    "malicious": {
+      "n": 562,
+      "scan_errors": 5,
+      "verdicts": {
+        "REVIEW": 159,
+        "LIKELY_MALICIOUS": 194,
+        "CLEAN": 209
+      },
+      "rate_likely": 0.345,
+      "rate_review_or_likely": 0.628
+    },
+    "benign": {
+      "n": 489,
+      "scan_errors": 11,
+      "verdicts": {
+        "CLEAN": 469,
+        "REVIEW": 15,
+        "LIKELY_MALICIOUS": 5
+      },
+      "rate_likely": 0.01,
+      "rate_review_or_likely": 0.041
+    }
+  },
+  "all": {
+    "malicious": {
+      "n": 2522,
+      "scan_errors": 10,
+      "verdicts": {
+        "REVIEW": 731,
+        "LIKELY_MALICIOUS": 1240,
+        "CLEAN": 551
+      },
+      "rate_likely": 0.492,
+      "rate_review_or_likely": 0.782
+    },
+    "benign": {
+      "n": 975,
+      "scan_errors": 25,
+      "verdicts": {
+        "CLEAN": 935,
+        "REVIEW": 33,
+        "LIKELY_MALICIOUS": 7
+      },
+      "rate_likely": 0.007,
+      "rate_review_or_likely": 0.041
+    }
+  },
+  "rule_hits": {
+    "bundled_executable": {
+      "malicious": 10,
+      "benign": 10
+    },
+    "credential_access": {
+      "malicious": 109,
+      "benign": 20
+    },
+    "download_exec": {
+      "malicious": 49,
+      "benign": 1
+    },
+    "dynamic_import": {
+      "malicious": 128,
+      "benign": 286
+    },
+    "exec_obfuscated": {
+      "malicious": 241,
+      "benign": 1
+    },
+    "exfil_endpoint": {
+      "malicious": 724,
+      "benign": 22
+    },
+    "install_hook_exec": {
+      "malicious": 319,
+      "benign": 5
+    },
+    "obfuscation": {
+      "malicious": 184,
+      "benign": 73
+    },
+    "packed_payload": {
+      "malicious": 210,
+      "benign": 2
+    },
+    "persistence": {
+      "malicious": 533,
+      "benign": 4
+    },
+    "pth_code_exec": {
+      "malicious": 15,
+      "benign": 5
+    },
+    "recon_beacon": {
+      "malicious": 614,
+      "benign": 33
+    },
+    "setup_network": {
+      "malicious": 450,
+      "benign": 2
+    },
+    "setup_process": {
+      "malicious": 250,
+      "benign": 45
+    },
+    "setup_shell_suspicious": {
+      "malicious": 728,
+      "benign": 1
+    },
+    "shell_download": {
+      "malicious": 3,
+      "benign": 6
+    }
+  }
+}

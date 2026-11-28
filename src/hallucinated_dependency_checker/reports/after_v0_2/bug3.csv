@@ -1,0 +1,5 @@
+requested_name,import_name,normalized_name,status,summary,project_summary,version,first_release_utc,release_count,risk_signals,checked_at_utc,suggestions
+attrs,attr,attrs,FOUND,A public PyPI project with this name was found.,Classes Without Boilerplate,26.1.0,2015-02-21T10:42:56+00:00,36,,2026-11-10T06:25:07+00:00,
+config,config,config,LOCAL,Matches a module in the project folder; not looked up on PyPI.,,,,,,2026-11-10T06:25:07+00:00,
+google-cloud-storage,google,google-cloud-storage,FOUND,A public PyPI project with this name was found.,Google Cloud Storage API client library,3.17.1,2016-09-29T00:18:18+00:00,129,,2026-11-10T06:25:07+00:00,
+utils,utils,utils,LOCAL,Matches a module in the project folder; not looked up on PyPI.,,,,,,2026-11-10T06:25:08+00:00,
